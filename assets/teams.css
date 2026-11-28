@@ -627,17 +627,13 @@ margin: 0 auto;
     padding: 5px;
     margin: 0 auto;
     position: relative;
+    width: 600px;
 }
 
-.main_container_lineup_home, 
-.main_container_lineup_away {
-    display: inline-block;
-    width: 50%;
-}
-
-.main_container_lineup_away {
-    float: right;
-
+.away_lineup, 
+.home_lineup {
+   margin-top: 2%; 
+   background-color: var(--grassgreen);
 }
 
 .main_container_event div 

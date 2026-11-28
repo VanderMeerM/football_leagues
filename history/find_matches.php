@@ -62,10 +62,18 @@ while ($first_season <= $season) {
 
 for ($i=0; $i < sizeof($array_of_leagues); $i++) {
 
+if (file_exists($json_league_season_path)) {
+
+  $response_json_season = file_get_contents($json_league_season_path, true);
+
+  $response = json_decode($response_json_season, true);
+
+} else {
+
 $curl = curl_init();
 
 curl_setopt_array($curl, array(
-  CURLOPT_URL => 'https://v3.football.api-sports.io/fixtures?team='. $team_id . '&league=' . $array_of_leagues[$i] . '&season='.$first_season.'',
+  CURLOPT_URL => 'https://v3.football.api-sports.io/fixtures?league=' . $array_of_leagues[$i] . '&season='.$first_season.'',
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_ENCODING => '',
   CURLOPT_MAXREDIRS => 10,
@@ -84,51 +92,49 @@ curl_setopt_array($curl, array(
 $response = curl_exec($curl);
 
 $response= json_decode($response, true);
+}
+
 
 if ($response['results'] > 0) {
 
-array_push($all_matches_leagues, $response);
+  for ($r=0; $r < $response['results']; $r++) 
+    { 
+      if ( 
+      ($response['response'][$r]['teams']['home']['id'] == $team_id) ||
+      ($response['response'][$r]['teams']['away']['id'] == $team_id)
+      )
+      { array_push($all_matches_leagues, $response['response'][$r]);
+      }
+      }
 }}
 
 $first_season++;
 }
 
-$selected_team_team = $all_matches_leagues[0]['parameters']['team'];
-$selected_leage_team = $all_matches_leagues[0]['parameters']['league'];
-$selected_season_team = $all_matches_leagues[0]['parameters']['season']; 
 
 // Gevonden wedstrijden aflopend sorteren...
 
 $matches_leagues_ts = [];
 $matches_in_one_array = [];
 
-for ($n=0; $n < sizeof($all_matches_leagues); $n++) {
 
- for ($i = 0; $i < $all_matches_leagues[$n]['results']; $i++) {
+for ($i=0; $i < sizeof($all_matches_leagues); $i++) {
 
-  array_push($matches_in_one_array, $all_matches_leagues[$n]['response'][$i]);
- } 
-}
-
-
-for ($i=0; $i < sizeof($matches_in_one_array); $i++) {
-
-    array_push($matches_leagues_ts, $matches_in_one_array[$i]['fixture']['timestamp']); 
+    array_push($matches_leagues_ts, $all_matches_leagues[$i]['fixture']['timestamp']); 
    
   }
  
 asort($matches_leagues_ts);
 
-
 $matches_leagues_ts_keys = array_keys($matches_leagues_ts); 
 
 for ($i=sizeof($matches_leagues_ts_keys); $i>0; $i--) {
   
-  $all_matches_leagues_sorted[] = $matches_in_one_array[$matches_leagues_ts_keys[$i]];
+  $all_matches_leagues_sorted[] = $all_matches_leagues[$matches_leagues_ts_keys[$i]];
 }
 
-
 $all_matches_leagues = $all_matches_leagues_sorted; 
+
 
 // Vind confrontaties met Team B...
 
