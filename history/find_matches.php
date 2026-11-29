@@ -64,40 +64,9 @@ for ($i=0; $i < sizeof($array_of_leagues); $i++) {
 
 $json_league_season_path = '../JSON/seasons/'. $array_of_leagues[$i] . '_season_'. $first_season . ($first_season + 1) . '.json'; 
 
-// if (file_exists($json_league_season_path)) {
+$response_json_season = file_get_contents($json_league_season_path, true);
 
-  $response_json_season = file_get_contents($json_league_season_path, true);
-
-  $response = json_decode($response_json_season, true);
-
-
-/*
-else {
-
-$curl = curl_init();
-
-curl_setopt_array($curl, array(
-  CURLOPT_URL => 'https://v3.football.api-sports.io/fixtures?league=' . $array_of_leagues[$i] . '&season='.$first_season.'',
-  CURLOPT_RETURNTRANSFER => true,
-  CURLOPT_ENCODING => '',
-  CURLOPT_MAXREDIRS => 10,
-  CURLOPT_TIMEOUT => 0,
-  CURLOPT_FOLLOWLOCATION => true,
-  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-  CURLOPT_CUSTOMREQUEST => 'GET',
-  CURLOPT_HTTPHEADER => array(
-    'x-rapidapi-key: ' . $api_key .'',
-    'x-rapidapi-host: v3.football.api-sports.io',
-    
-  ),
-));
-
-
-$response = curl_exec($curl);
-
-$response= json_decode($response, true);
-}
-*/
+ $response = json_decode($response_json_season, true);
 
 
 if ($response['results'] > 0) {
