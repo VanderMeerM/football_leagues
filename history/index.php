@@ -229,7 +229,7 @@ include('./menu_history.php');
 if (!$_GET['id']) {
 
 echo '<div id="no_found_matches" style="font-weight: bold; font-style:normal">Confrontaties uit het verleden <br>
-(seizoen '. ($current_season - 11) .'-' . ($current_season - 10) .' t/m '.($current_season-1).'-'.$current_season.')</div>'; 
+(seizoen 2010-2011 t/m '.($current_season-1).'-'.$current_season.')</div>'; 
 
 
 if ($_POST['TeamA'] != 'Selecteer een team:') {   

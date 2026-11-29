@@ -103,14 +103,14 @@ $away_team_goals = [];
    // echo '<div class="main_container_event">';
 
                 
-   echo '<table style="background-color: ' . (date('d-m-Y') === $date ? $backgr_today_match : null) . '">';
+   echo '<table>';
                     
         for($i=0; $i < sizeof($all_team_events); $i++) {
 
-        echo '<tr><td style="color: ' . (date('d-m-Y') === $date ? "black" : "white") . '; width: 50%;">';
+        echo '<tr><td style="color: white; width: 50%;">';
 
        echo ($all_team_events[$i]['team'] === $awayTeam ? '
-       <td style="color: ' . (date('d-m-Y') === $date ? "black" : "white") . '; width: 50%;">' : null);
+       <td style="color: white; width: 50%;">' : null);
          
             if (array_key_exists($all_team_events[$i]['type'], $array_type)
              || array_key_exists($all_team_events[$i]['detail'], $array_type)
@@ -133,7 +133,7 @@ $away_team_goals = [];
  
                 $all_team_events[$i]['elapsed']) . "' " .
 
-              '<a style="color: ' . (date('d-m-Y') === $date ? "black" : "white") . '" href= "../assets/players.php?id='.$all_team_events[$i]['id'] .'" target=_blank>'
+              '<a style="color: white" href= "../assets/players.php?id='.$all_team_events[$i]['id'] .'" target=_blank>'
               //. ($all_team_events[$i]['type'] === 'subst' ?  '<span id="arrow_red"> → </span>' : null) 
               . $all_team_events[$i]['name'] . '</a>';
 

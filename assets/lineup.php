@@ -204,7 +204,7 @@ echo '<div class="main_container_lineup">
        
         for ($s= 0; $s< sizeof($all_team_subst); $s++) {
          if ($home_startXI[0]['id'] == $all_team_subst[$s]['id']) { 
-            echo '<div id="subst_lineup"><strong>' . $all_team_subst[$s]['elapsed'] . '"</strong>-' . $all_team_subst[$s]['assist_name'] . '</div>';
+            echo '<div id="subst_lineup">(' . $all_team_subst[$s]['elapsed'] . '"-' . $all_team_subst[$s]['assist_name'] . ')</div>';
             }
       }
       echo '
@@ -235,7 +235,7 @@ echo '<div class="main_container_lineup">
           
       for ($s= 0; $s< sizeof($all_team_subst); $s++) {
          if ($home_startXI[$i]['id'] == $all_team_subst[$s]['id']) { 
-            echo '<div id="subst_lineup"><strong>' . $all_team_subst[$s]['elapsed'] . '"</strong>-' . $all_team_subst[$s]['assist_name'] . '</div>';
+            echo '<div id="subst_lineup">(' . $all_team_subst[$s]['elapsed'] . '"-' . $all_team_subst[$s]['assist_name'] . ')</div>';
             }
       }
        echo '</div>';
@@ -255,7 +255,7 @@ echo '</div>';
    
    echo '<div class="center_formation">';
 
-     for ($i=1; $i < sizeof($away_startXI); $i++) {
+     for ($i = sizeof($away_startXI); $i > 1; $i--) {
         if (explode(':', $away_startXI[$i]['grid'])[0] == $idx_away) {
        echo '
        <div style="padding: 1% 0; text-align: center;">
@@ -269,7 +269,7 @@ echo '</div>';
       
         for ($s= 0; $s< sizeof($all_team_subst); $s++) {
          if ($away_startXI[$i]['id'] == $all_team_subst[$s]['id']) { 
-            echo '<div id="subst_lineup"><strong>' . $all_team_subst[$s]['elapsed'] . '"</strong>-' . $all_team_subst[$s]['assist_name'] . '</div>';
+            echo '<div id="subst_lineup">(' . $all_team_subst[$s]['elapsed'] . '"-' . $all_team_subst[$s]['assist_name'] . ')</div>';
             }
       }
       echo '</div>';
@@ -294,7 +294,7 @@ echo '</div>';
       
       for ($s= 0; $s< sizeof($all_team_subst); $s++) {
          if ($away_startXI[0]['id'] == $all_team_subst[$s]['id']) { 
-            echo '<div id="subst_lineup"><strong>' . $all_team_subst[$s]['elapsed'] . '"</strong>-' . $all_team_subst[$s]['assist_name'] . '</div>';
+            echo '<div id="subst_lineup">(' . $all_team_subst[$s]['elapsed'] . '"-' . $all_team_subst[$s]['assist_name'] . ')</div>';
             }
       }
       echo '

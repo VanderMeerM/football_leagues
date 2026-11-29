@@ -54,21 +54,25 @@ include('../assets/translations.php');
 echo '<div id="top"></div>';
 
 
-// Wedstrijden over laatste 10 seizoenen ophalen...
+// Wedstrijden ophalen t/m 2010-2011...
 
-$first_season = $season - 10;
+$first_season = 2010;
 
 while ($first_season <= $season) {
 
 for ($i=0; $i < sizeof($array_of_leagues); $i++) {
 
-if (file_exists($json_league_season_path)) {
+$json_league_season_path = '../JSON/seasons/'. $array_of_leagues[$i] . '_season_'. $first_season . ($first_season + 1) . '.json'; 
+
+// if (file_exists($json_league_season_path)) {
 
   $response_json_season = file_get_contents($json_league_season_path, true);
 
   $response = json_decode($response_json_season, true);
 
-} else {
+
+/*
+else {
 
 $curl = curl_init();
 
@@ -93,6 +97,7 @@ $response = curl_exec($curl);
 
 $response= json_decode($response, true);
 }
+*/
 
 
 if ($response['results'] > 0) {
