@@ -198,8 +198,8 @@ $array_statistics = array(
   'Corner Kicks' => 'Corners',
   'Offsides' => 'Buitenspel',
   'Ball Possession' => 'Balbezit',
-  'Total passes' => 'Passes', 
-  'Passes accurate' => 'Acuuraat',
+  'Total passes' => 'Passes (totaal)', 
+  'Passes accurate' => 'Passes (accuraat)',
   'expected_goals' => 'Expected goals'
 
 );
