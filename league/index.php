@@ -449,30 +449,23 @@ echo '<div class="stats_home">
 <div style="padding-left: 2%">';
 
 for ($i=0; $i < sizeof($response['response'][0]['statistics'][0]['statistics']); $i++) {
-  echo 
-$response['response'][0]['statistics'][0]['statistics'][$i]['type'] . ': ' 
-. $response['response'][0]['statistics'][0]['statistics'][$i]['value'] . '<br>';
-}
-/*
-Balbezit: '. $response['response'][0]['statistics'][0]['statistics'][15]['value'] .'<br>
-Expected goals: '. $response['response'][0]['statistics'][0]['statistics'][16]['value'] .' <br>
-Corners: '. $response['response'][0]['statistics'][0]['statistics'][12]['value'] .'<br>
-Overtredingen: '. $response['response'][0]['statistics'][0]['statistics'][13]['value'] .' <br>
-Vrije trappen: '. $response['response'][0]['statistics'][0]['statistics'][4]['value'] .'<br>
-Buitenspel: '. $response['response'][0]['statistics'][0]['statistics'][8]['value'] .' 
 
-<br><br>
+if (array_key_exists($response['response'][0]['statistics'][0]['statistics'][$i]['type'], $array_statistics)) {
 
-Passes (accuraat / totaal): <br> '. $response['response'][0]['statistics'][0]['statistics'][0]['value'] .' / '
-. $response['response'][0]['statistics'][0]['statistics'][9]['value'].' 
-('. (round(($response['response'][0]['statistics'][0]['statistics'][0]['value'] / 
-$response['response'][0]['statistics'][0]['statistics'][9]['value']), 2) * 100) .'%)
+    if ($response['response'][0]['statistics'][0]['statistics'][$i]['type'] === 'Ball Possession') {
+      $perc_bp_home = $response['response'][0]['statistics'][0]['statistics'][$i]['value'];
+    }
 
-<br><br>
+  if ($response['response'][0]['statistics'][0]['statistics'][$i]['type'] != 'Ball Possession') {
 
-Schoten (op goal / <br>niet op goal / geblokt): '. $response['response'][0]['statistics'][0]['statistics'][5]['value'] .' / '
-. $response['response'][0]['statistics'][0]['statistics'][7]['value']. ' / ' .$response['response'][0]['statistics'][0]['statistics'][3]['value'] . '<br>
- */
+  echo
+  $array_statistics[$response['response'][0]['statistics'][0]['statistics'][$i]['type']] . ': '
+. $response['response'][0]['statistics'][0]['statistics'][$i]['value']
+  . '<br>';
+  }
+
+
+}}
 
 echo '
 </div>
@@ -481,39 +474,45 @@ echo '
 <div class="stats_away">';
 
 for ($i=0; $i < sizeof($response['response'][0]['statistics'][0]['statistics']); $i++) {
-  echo 
-$response['response'][0]['statistics'][1]['statistics'][$i]['type'] . ': ' 
-. $response['response'][0]['statistics'][1]['statistics'][$i]['value'] . '<br>';
-}
 
-/*
-Balbezit: '. $response['response'][0]['statistics'][1]['statistics'][15]['value'] .'<br>
-Expected goals: '. $response['response'][0]['statistics'][1]['statistics'][16]['value'] .' <br>
-Corners: '. $response['response'][0]['statistics'][1]['statistics'][12]['value'] .'<br>
-Overtredingen: '. $response['response'][0]['statistics'][1]['statistics'][13]['value'] .' <br>
-Vrije trappen: '. $response['response'][0]['statistics'][1]['statistics'][4]['value'] .'<br>
-Buitenspel: '. $response['response'][0]['statistics'][1]['statistics'][8]['value'] .' 
+if (array_key_exists($response['response'][0]['statistics'][1]['statistics'][$i]['type'], $array_statistics)) {
 
-<br><br>
+  if ($response['response'][0]['statistics'][1]['statistics'][$i]['type'] === 'Ball Possession') {
+      $perc_bp_away = $response['response'][0]['statistics'][1]['statistics'][$i]['value'];
+   }
+    
+     if ($response['response'][0]['statistics'][1]['statistics'][$i]['type'] != 'Ball Possession') {
 
-Passes (accuraat / totaal): <br> '. $response['response'][0]['statistics'][1]['statistics'][0]['value'] .' / '
-. $response['response'][0]['statistics'][1]['statistics'][9]['value'].'
-
-
-('. (round(($response['response'][0]['statistics'][1]['statistics'][0]['value'] / 
-$response['response'][0]['statistics'][1]['statistics'][9]['value']), 2) * 100) .'%)
-
-<br><br>
-
-Schoten (op goal / <br>niet op goal / geblokt): '. $response['response'][1]['statistics'][1]['statistics'][5]['value'] .' / '
-. $response['response'][1]['statistics'][1]['statistics'][7]['value']. ' / ' .$response['response'][1]['statistics'][1]['statistics'][3]['value'] . '<br>
-*/
+    echo $array_statistics[$response['response'][0]['statistics'][1]['statistics'][$i]['type']] . ': ' 
+    . $response['response'][0]['statistics'][1]['statistics'][$i]['value'] . 
+    '<br>';
+    }
+    
+    }   
+  }
 
 echo '
 </div>
 </div>';
+
+$perc_bp_home = explode('%', $perc_bp_home)[0];
+$perc_bp_away = explode('%', $perc_bp_away)[0];
+
+
+echo '
+
+<div class="graph_bp">
+
+<div>Balbezit</div>
+
+<div style="padding: 0 3%;"> ' . $perc_bp_home . '%</div>
+<hr style="width: '.($perc_bp_home/2).'%;">
+<hr style="width: '.($perc_bp_away/2).'%; height: 2px;">
+<div style="padding: 0 3%;"> ' . $perc_bp_away . '%</div>
+</div>';
   }
   }
+
 
  if ( (sizeof($matchesInRound) > 3) || ($_GET['id']) ) {
   echo '

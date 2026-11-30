@@ -192,3 +192,15 @@ $array_countries = array(
 
 );
 
+$array_statistics = array(
+  'Total Shots' => 'Tot. aant. schoten',
+  'Fouls' => 'Overtredingen',
+  'Corner Kicks' => 'Corners',
+  'Offsides' => 'Buitenspel',
+  'Ball Possession' => 'Balbezit',
+  'Total passes' => 'Passes', 
+  'Passes accurate' => 'Acuuraat',
+  'expected_goals' => 'Expected goals'
+
+);
+

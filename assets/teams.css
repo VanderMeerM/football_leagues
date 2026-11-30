@@ -2,7 +2,7 @@
 :root {
     --lightgray:  rgba(231, 229, 229, 0.888);
     --black: rgb(31, 28, 28);
-    --grassgreen: #7ee26e;
+    --grassgreen: #aee0a6;
     --bg_today_match: #e4cd84;
 }
 
@@ -266,6 +266,21 @@ text-align: center;
     background-color: #55585c;
 }
 
+.graph_bp {
+  display: flex;
+  width: 600px;
+  justify-content: center;
+  margin: 0 auto;
+  background-color: #55585c;
+  color: white;
+}
+
+hr {
+    height:5px; 
+    background-color:white;
+    margin: 0;
+}
+
 .container_circle {
     width: 600px;
     display: flex;
@@ -466,6 +481,7 @@ button {
 #no_found_matches,
 #send_cc,
 #subst_lineup,
+.graph_bp,
 label, td {
     font-family: Arial, Helvetica, sans-serif;
 }
@@ -512,9 +528,11 @@ label {
     font-size: large;
 }
 
+
 form {
     display: inline-flex;
 }
+    
 
 #datepicker, select, option {
     background-color: white;
@@ -632,8 +650,19 @@ margin: 0 auto;
 
 .away_lineup, 
 .home_lineup {
-   margin-top: 2%; 
+   margin: 3% 0; 
    background-color: var(--grassgreen);
+}
+
+#logo_lineup {
+    width: 100px;
+    height: auto;
+    margin: 2% 1%;
+}
+
+.form_lineup_player { 
+    display: block;
+    margin-bottom: 0;
 }
 
 .main_container_event div 
@@ -909,6 +938,7 @@ color: rgb(75, 230, 75);
 .events_main_container,
 .main_container_event,
 .main_container_lineup,
+.coach_container,
 table {
    width: 500px;
    margin: 10px auto;
@@ -1017,7 +1047,8 @@ table {
 .events_main_container,
 .main_container_event,
 .main_container_lineup,
-.container_circle {
+.container_circle, 
+.coach_container {
     width: 350px;
     /* height: 200px; */
  }
