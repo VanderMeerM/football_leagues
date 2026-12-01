@@ -439,7 +439,7 @@ if ( (date('Y') >  ($selected_season + 1)) ||
 }}
 
 
-if ($_GET['id'] && $matchStatus === 'FT') {
+if ( ($_GET['id']) && ($matchStatus === 'FT' || $matchStatus === 'PEN') ) {
 
 echo '<div class="stats_main_container">';
 
