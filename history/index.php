@@ -39,7 +39,7 @@ document.addEventListener("visibilitychange", function() {
     width: 50%;
     display: flex;
     flex-direction: column;
-    margin: 5% auto;
+    margin: 5% auto 1%;
     align-items: center;
 }
 
@@ -56,10 +56,19 @@ document.addEventListener("visibilitychange", function() {
 
   #btn_search {
  background-color: #002e61;
- padding: 2%;
- width: 100px;
+ padding: 5%;
+ width: 300px;
  color: white;
+ font-size: larger;
   }
+
+@media (max-width: 400px) {
+ #btn_search {
+ width: 200px;
+ font-size: medium;
+}
+}
+
 </style>
 
 <?php 
@@ -228,8 +237,8 @@ include('./menu_history.php');
 
 if (!$_GET['id']) {
 
-echo '<div id="no_found_matches" style="font-weight: bold; font-style:normal">Confrontaties uit het verleden <br>
-(seizoen 2010-2011 t/m '.($current_season-1).'-'.$current_season.')</div>'; 
+echo '<div id="no_found_matches" style="font-weight: bold; font-style:normal; font-size: medium;">Confrontaties uit het verleden <br>
+(uiterlijk v.a. seizoen 2010-2011 t/m '.($current_season-1).'-'.$current_season.')</div>'; 
 
 
 if ($_POST['TeamA'] != 'Selecteer een team:') {   
@@ -347,7 +356,7 @@ echo '
 <input name="Inp_teamA" type="hidden" value='. explode('-', $_COOKIE['TeamA'])[0] . '-' . explode('-', $_COOKIE['TeamA'])[1] .'>
 <input name="Inp_teamB" type="hidden" value='. explode('-', $_POST['TeamB'])[0] . '-' . explode('-', $_POST['TeamB'])[1] .'>
 
-<input id="btn_search" type="submit" value="Zoeken">
+<input id="btn_search" type="submit" value="Zoek naar confrontaties">
 
 
 </form>

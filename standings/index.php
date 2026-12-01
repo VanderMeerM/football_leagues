@@ -107,7 +107,7 @@ $show_qualifications = floor( 0.8 * (($numTeams * 2) -2));
 echo 
 '<div style="margin-top: 3%"></div>
 
-<table>';
+<table class="table_standings">';
 
 for ($i = 0; $i < $numTeams; $i++) {
 

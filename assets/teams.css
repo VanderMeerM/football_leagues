@@ -24,6 +24,15 @@ input[type="radio"] {
     display: flex;
 } 
 
+.bold_font {
+    font-weight: bold;
+}
+
+#pointer {
+      color:black;
+      margin: 2px;
+}
+
 .title_container {
     height:fit-content;
 }
@@ -79,9 +88,7 @@ height: 2px;
 }
 
 #logo_club {
-  text-align: center;
-  /*padding: 2%;
-  width: 100px;*/
+  text-align: center; 
 }
 
 #logo_club img {
@@ -123,6 +130,7 @@ height: 2px;
     font-style: italic;
     font-size: larger;
 }
+
 
 .border_league {
     padding: 10%;
@@ -271,6 +279,7 @@ text-align: center;
   width: 600px;
   justify-content: center;
   margin: 0 auto;
+  padding: 2% 0;
   background-color: #55585c;
   color: white;
 }
@@ -395,18 +404,21 @@ table {
     width: 600px;
 }
 
-/*
-tr:nth-child(odd) {
+
+.table_standings tr:nth-child(odd), 
+#show_hide tr:nth-child(odd)  {
     background-color: rgb(229, 223, 223);
 }
 
-tr:nth-child(even) {
+.table_standings tr:nth-child(even),
+#show_hide tr:nth-child(even) {
     background-color: rgb(221, 212, 212);
 }
-*/
+
 .center_formation {
     display: flex;
     justify-content: center;
+    margin: 2% 0;
 }
 
 #pic_player {
@@ -516,7 +528,6 @@ label {
     width: 80%;
     margin: auto;
     text-align: center;
-    /* margin: 2% 0 0 25%;*/
 }
 
 .block_class {
@@ -592,10 +603,7 @@ td a,
 #startteam,
  a {
     justify-content: center;
-   /* margin: 25px auto;
-    padding-bottom: 10px;
-    */
-}
+ }
 
 .main_container_lineup_coach, 
 .coach_container {
@@ -614,7 +622,6 @@ margin: 0 auto;
     margin: 5px;
 }
 
-/*.main_container_event,*/
 .main_container,
 .main_container a
  {
@@ -636,7 +643,6 @@ margin: 0 auto;
 }
 
 #show_hide {
-   /* width: 600px; */
     margin: 0 auto;
 }
 
@@ -679,7 +685,6 @@ margin: 0 auto;
 
 .flag_container, 
 .flag_container img {
-    /* display: flex; */
     justify-content: center;
     align-items: center;
     height: fit-content;
@@ -737,7 +742,6 @@ img {
     margin-top: 3%;
     text-align: center;
     width: 200px;
-   /* color:white; */
 }
 
 .stscore_ref {
@@ -863,8 +867,7 @@ color: rgb(75, 230, 75);
     font-size: xx-large;
     }
 
-
-    /* Voor History-pagina */ 
+/* Voor History-pagina */ 
 
 .container_checkbox_leagues {
     display: flex;
@@ -916,10 +919,6 @@ color: rgb(75, 230, 75);
         left: 15%;
     }
 
-    /* .flag_container img {
-        width: 70px;
-    }
-        */
 }
 
 @media (max-width: 600px) {
@@ -938,10 +937,17 @@ color: rgb(75, 230, 75);
 .events_main_container,
 .main_container_event,
 .main_container_lineup,
+.btn_sub_players,
 .coach_container,
+.graph_bp,
 table {
    width: 500px;
    margin: 10px auto;
+}
+
+.stats_main_container,
+.graph_bp {
+    margin: 0 auto;
 }
 
 select, option {
@@ -1010,11 +1016,7 @@ margin-top: 20px;
 
 @media (max-width: 500px) {
 
-    .btn_sub_players { 
-        width: 500px;
-    }
-
-    ul li a {
+     ul li a {
         width: 100px;
     }
 
@@ -1048,9 +1050,11 @@ table {
 .main_container_event,
 .main_container_lineup,
 .container_circle, 
-.coach_container {
+.coach_container,
+.btn_sub_players,
+.graph_bp
+ {
     width: 350px;
-    /* height: 200px; */
  }
 
 .container_league_logos form a, 
@@ -1061,12 +1065,6 @@ table {
  #league_logo_club {
     width: 15px;
 }
-
-/*
-#oncoming_match {
-width: 350px; 
-}
-*/
 
 #rem_text_when_pen {
     display: none;
@@ -1085,8 +1083,7 @@ width: 350px;
 
 .btn_container {
    padding: 0;
-   /*width: 50%; */
-    margin: 50px auto 0;
+   margin: 50px auto 0;
 }
 
 #logo {
@@ -1131,16 +1128,7 @@ table {
  
      }
 
- 
-     /*
-
-.score {
-    padding-top: 0px;
- }
-    
-    */    
-     
- .score_home, 
+.score_home, 
 .score_away {
     margin: 0;
     height: 75px;

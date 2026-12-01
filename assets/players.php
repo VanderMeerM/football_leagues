@@ -62,12 +62,12 @@ $IntlDateFormatter = new IntlDateFormatter(
 
 <?php
 
-// Opstelling blijft getoond, zodra de afzonderlijke pagina voor de speler vanuit de opstelling weer wordt gesloten.. 
+// Wisselspelers blijven zichtbaar, zodra de afzonderlijke pagina voor een wisselspeler weer wordt gesloten.. 
 
-if ($_POST['openLineup'] === 'yes') {
+if ($_POST['openSubstitutes'] === 'yes') {
     ?> 
     <script>
-         localStorage.setItem("lineup", true);
+         localStorage.setItem("substitutes", true);
        </script>
     <?php
 };
@@ -95,7 +95,7 @@ if ($_POST['openLineup'] === 'yes') {
     
   $response_player_teams = curl_exec($curl_player_teams);
     
-    curl_close($curl_player_teams);
+ curl_close($curl_player_teams);
 
 $response_player_teams = json_decode($response_player_teams, true);
  

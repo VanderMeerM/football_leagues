@@ -61,19 +61,22 @@ for ($i=0; $i < sizeof($players_away); $i++) {
 
 $num_lineups = sizeof($response_lineup);
 
-$home_team_lineup = array();
-$away_team_lineup = array();
+$home_team_lineup = [];
+$away_team_lineup = [];
 
-$home_startXI = array();
-$away_startXI = array();
+$home_startXI = [];
+$away_startXI = [];
 
-$home_sub = array();
-$away_sub = array();
+$home_sub = [];
+$away_sub = [];
 
-// Basiselftal en wisselspelers ophalen..
+// Basiselftallen en wisselspelers ophalen..
 
 if (($response_lineup[0]['startXI'] > 0 ) || 
 ($response_lineup[0]['startXI'] > 0 )) {
+
+
+// Thuisteam..
 
 for ($i=0; $i < sizeof($response_lineup[0]['startXI']); $i++) {
 
@@ -86,6 +89,8 @@ for ($i=0; $i < sizeof($response_lineup[0]['startXI']); $i++) {
     ]);
 }
 
+// Uitteam..
+
 for ($i=0; $i < sizeof($response_lineup[1]['startXI']); $i++) {
 
     array_push($away_startXI, [
@@ -97,6 +102,8 @@ for ($i=0; $i < sizeof($response_lineup[1]['startXI']); $i++) {
     ]);
 }
 
+// Wisselspelers thuisteam.. 
+
 for ($i=0; $i < sizeof($response_lineup[0]['substitutes']); $i++) {
 
     array_push($home_sub, [
@@ -106,6 +113,8 @@ for ($i=0; $i < sizeof($response_lineup[0]['substitutes']); $i++) {
     'position' => $response_lineup[0]['substitutes'][$i]['player']['pos']
     ]);
 }
+
+// Wisselspelers uitteam..
 
 for ($i=0; $i < sizeof($response_lineup[1]['substitutes']); $i++) {
 
@@ -125,6 +134,8 @@ for ($i = 0; $i < $num_lineups; $i++) {
         array_push($home_team_lineup, [ 
         'team' => $homeTeam,
         'logo' => $response_lineup[$i]['team']['logo'],
+        'color_prim' => '#'.$response_lineup[$i]['team']['colors']['player']['primary'],
+        'color_num' => '#'.$response_lineup[$i]['team']['colors']['player']['number'],
         'formation' => $response_lineup[$i]['formation'], 
         'coach' => $response_lineup[$i]['coach']['name'],
         'coach_img' => $response_lineup[$i]['coach']['photo'] 
@@ -136,6 +147,8 @@ for ($i = 0; $i < $num_lineups; $i++) {
      array_push($away_team_lineup, [ 
      'team' => $awayTeam,
      'logo' => $response_lineup[$i]['team']['logo'],
+     'color_prim' => '#'.$response_lineup[$i]['team']['colors']['player']['primary'],
+     'color_num' => '#'.$response_lineup[$i]['team']['colors']['player']['number'],
      'formation' => $response_lineup[$i]['formation'], 
      'coach' => $response_lineup[$i]['coach']['name'],
      'coach_img' => $response_lineup[$i]['coach']['photo'] 
@@ -161,12 +174,13 @@ for ($i=1; $i<strlen($lineup_lines_away); $i++) {
    }  
 }
 
-
   echo '
   <div class="coach_container">
   
+  
   <table>
-  <tr><td>';
+  <tr>
+  <td style="background-color: '. $home_team_lineup[0]['color_prim'] .'; color: '.$home_team_lineup[0]['color_num'].'">';
 
   // Blok coaches.. 
 
@@ -176,7 +190,7 @@ for ($i=1; $i<strlen($lineup_lines_away); $i++) {
   echo '<u>Coach:</u> ' . $home_team_lineup[0]['coach'] . '<br>    
   <img class="img_coach" src=' . $home_team_lineup[0]['coach_img'] . '></td> 
 
-  <td>' 
+  <td style="background-color: '. $away_team_lineup[0]['color_prim'] .'; color: '.$away_team_lineup[0]['color_num'].'">'
   . $away_team_lineup[0]['formation'] . '<br>
   
   <u>Coach:</u> ' . $away_team_lineup[0]['coach'] . '<br>
@@ -192,6 +206,9 @@ echo '<div class="main_container_lineup">
 
 <div class="home_lineup">';
 
+
+// Logo thuisclub (in opstelling)..
+
 echo '<img id="logo_lineup" src='.$home_team_lineup[0]['logo'].'>';
 
 // Keeper thuisteam.. 
@@ -200,15 +217,18 @@ echo '<img id="logo_lineup" src='.$home_team_lineup[0]['logo'].'>';
       <div>
       <form class="form_lineup_player" method="post" action="../assets/players.php?id='.$home_startXI[0]['id'].'" target="_blank">
       <img id="pic_player" src="https://media.api-sports.io/football/players/'.$home_startXI[0]['id'].'.png">
-      <input type="hidden" name="openLineup" value ="yes">
        
-      <button id="pointer" type="submit" style="color: black">' . $home_startXI[0]['number'] . '. ' . $home_startXI[0]['name'] . '
-        '. ($home_captain == $home_startXI[0]['id'] ? '<strong>(C)</strong>' : null) .'</button>
+      <button id="pointer" type="submit" '. ($home_captain == $home_startXI[0]['id'] ? 'class="bold_font"' : null) .'>' . $home_startXI[0]['number'] . '. ' . $home_startXI[0]['name'] . '
+       <strong>(K)</strong></button>
         </form>';
        
         for ($s= 0; $s< sizeof($all_team_subst); $s++) {
          if ($home_startXI[0]['id'] == $all_team_subst[$s]['id']) { 
-            echo '<div id="subst_lineup">(' . $all_team_subst[$s]['elapsed'] . '"-' . $all_team_subst[$s]['assist_name'] . ')</div>';
+
+           echo '<form class="form_lineup_player" method="post" action="../assets/players.php?id='. $all_team_subst[$s]['assist_id'] .'" target="_blank">
+                <button type="submit" id="pointer">(' . $all_team_subst[$s]['elapsed'] . '"- ' . $all_team_subst[$s]['assist_name'] . ')</button>
+               </form>';
+
             }
       }
       echo '
@@ -218,7 +238,6 @@ echo '<img id="logo_lineup" src='.$home_team_lineup[0]['logo'].'>';
 
    // Verdere opstelling thuisteam..
 
-   //echo '<div>';
 
    while ($idx_home <= 5) {
 
@@ -230,16 +249,18 @@ echo '<img id="logo_lineup" src='.$home_team_lineup[0]['logo'].'>';
        <div style="padding: 1% 0; text-align: center;">
         <form class="form_lineup_player" method="post" action="../assets/players.php?id='.$home_startXI[$i]['id'].'" target="_blank">
         <img id="pic_player" src="https://media.api-sports.io/football/players/'.$home_startXI[$i]['id'].'.png">
-        <input type="hidden" name="openLineup" value ="yes">
        
-        <button id="pointer" type="submit" style="color: black">' . $home_startXI[$i]['number'] . '. ' . $home_startXI[$i]['name'] . '
-        '. ($home_captain == $home_startXI[$i]['id'] ? '<strong>(C)</strong>' : null) .'</button>              
+        <button id="pointer" type="submit" '. ($home_captain == $home_startXI[$i]['id'] ? 'class="bold_font"' : null) .'>' . $home_startXI[$i]['number'] . '. ' . $home_startXI[$i]['name'] . '
+        </button>              
         </form>';
 
           
       for ($s= 0; $s< sizeof($all_team_subst); $s++) {
          if ($home_startXI[$i]['id'] == $all_team_subst[$s]['id']) { 
-            echo '<div id="subst_lineup">(' . $all_team_subst[$s]['elapsed'] . '"-' . $all_team_subst[$s]['assist_name'] . ')</div>';
+
+            echo '<form class="form_lineup_player" method="post" action="../assets/players.php?id='. $all_team_subst[$s]['assist_id'] .'" target="_blank">
+                <button type="submit" id="pointer">(' . $all_team_subst[$s]['elapsed'] . '"- ' . $all_team_subst[$s]['assist_name'] . ')</button>
+               </form>';
             }
       }
        echo '</div>';
@@ -256,6 +277,9 @@ echo '</div>';
 
  echo '<div class="away_lineup">';
 
+
+ // Logo uitclub (in opstelling)..
+
  echo '<div style= "display: flex; justify-content: flex-end;">
          <img id="logo_lineup" src='.$away_team_lineup[0]['logo'].'>
       </div>';
@@ -271,15 +295,17 @@ echo '</div>';
        <div style="padding: 1% 0; text-align: center;">
         <form class="form_lineup_player" method="post" action="../assets/players.php?id='.$away_startXI[$i]['id'].'" target="_blank">
         <img id="pic_player" src="https://media.api-sports.io/football/players/'.$away_startXI[$i]['id'].'.png">
-        <input type="hidden" name="openLineup" value ="yes">
       
-        <button id="pointer" type="submit" style="color: black">' . $away_startXI[$i]['number'] . '. ' . $away_startXI[$i]['name'] . '
-        '. ($away_captain == $away_startXI[$i]['id'] ? '<strong>(C)</strong>' : null) .'</button>              
+        <button id="pointer" type="submit" '. ($away_captain == $away_startXI[$i]['id'] ? 'class="bold_font"' : null) .'>' . $away_startXI[$i]['number'] . '. ' . $away_startXI[$i]['name'] . '
+        </button>              
         </form>';
       
         for ($s= 0; $s< sizeof($all_team_subst); $s++) {
          if ($away_startXI[$i]['id'] == $all_team_subst[$s]['id']) { 
-            echo '<div id="subst_lineup">(' . $all_team_subst[$s]['elapsed'] . '"-' . $all_team_subst[$s]['assist_name'] . ')</div>';
+
+         echo '<form class="form_lineup_player" method="post" action="../assets/players.php?id='. $all_team_subst[$s]['assist_id'] .'" target="_blank">
+                <button type="submit" id="pointer">(' . $all_team_subst[$s]['elapsed'] . '"- ' . $all_team_subst[$s]['assist_name'] . ')</button>
+               </form>';
             }
       }
       echo '</div>';
@@ -296,15 +322,18 @@ echo '</div>';
       <div>
       <form class="form_lineup_player" method="post" action="../assets/players.php?id='.$away_startXI[0]['id'].'" target="_blank">
       <img id="pic_player" src="https://media.api-sports.io/football/players/'.$away_startXI[0]['id'].'.png">
-      <input type="hidden" name="openLineup" value ="yes">
       
-       <button id="pointer" type="submit" style="color: black">' . $away_startXI[0]['number'] . '. ' . $away_startXI[0]['name'] . '
-        '. ($away_captain == $away_startXI[0]['id'] ? '<strong>(C)</strong>' : null) .'</button>
+       <button id="pointer" type="submit" '. ($away_captain == $away_startXI[0]['id'] ? 'class="bold_font" ' : null) .'>' . $away_startXI[0]['number'] . '. ' . $away_startXI[0]['name'] . '
+      <strong>(K)</strong></button>
         </form>';
       
       for ($s= 0; $s< sizeof($all_team_subst); $s++) {
+
          if ($away_startXI[0]['id'] == $all_team_subst[$s]['id']) { 
-            echo '<div id="subst_lineup">(' . $all_team_subst[$s]['elapsed'] . '"-' . $all_team_subst[$s]['assist_name'] . ')</div>';
+             
+         echo '<form class="form_lineup_player" method="post" action="../assets/players.php?id='. $all_team_subst[$s]['assist_id'] .'" target="_blank">
+            <button type="submit" id="pointer">(' . $all_team_subst[$s]['elapsed'] . '"- ' . $all_team_subst[$s]['assist_name'] . ')</button>
+            </form>';
             }
       }
       echo '
@@ -320,7 +349,7 @@ echo '
   <button id="show_hide_sub_players"> </button>
   </div>
   
-  <table id="show_hide">
+  <table id="show_hide" class="table_subs">
   
   <div class="main_container_lineup">';
 
@@ -336,15 +365,15 @@ echo '
         <tr>
 
       <td>
-        <form method="post" action="../assets/players.php?id='.$home_sub[$i]['id'].'" target="_blank">
-        <input type="hidden" name="openLineup" value ="yes">
+        <form style="margin-bottom:0; padding: 3%;" method="post" action="../assets/players.php?id='.$home_sub[$i]['id'].'" target="_blank">
+        <input type="hidden" name="openSubstitutes" value ="yes">
         <button id="pointer" type="submit" style="color: black">' . $home_sub[$i]['number'] . '. ' . $home_sub[$i]['name'] . '</button>              
         </form>
         </td> 
 
        <td>
-        <form method="post" action="../assets/players.php?id='.$away_sub[$i]['id'].'" target="_blank">
-        <input type="hidden" name="openLineup" value ="yes">
+        <form style="margin-bottom:0; padding: 3%;" method="post" action="../assets/players.php?id='.$away_sub[$i]['id'].'" target="_blank">
+        <input type="hidden" name="openSubstitutes" value ="yes">
         <button id="pointer" type="submit" style="color: black">' . $away_sub[$i]['number'] . '. ' . $away_sub[$i]['name'] . '</button>              
         </form>
         </td>'; 
@@ -379,11 +408,11 @@ echo '
      function showLineUp() {
        showHideId.setAttribute('class', 'hide');
     showHideSubPlayers.innerText = 'Toon wisselspelers';
-      localStorage.removeItem("lineup");
+      localStorage.removeItem("substitutes");
 
     }
 
-    if (localStorage.getItem("lineup")) {
+    if (localStorage.getItem("substitutes")) {
       hideLineUp();
     showSubPlayers = !showSubPlayers;
     } 
