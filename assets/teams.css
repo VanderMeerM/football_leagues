@@ -616,6 +616,13 @@ margin: 0 auto;
     margin-top: 2%;
 }
 
+
+.container_player {
+  padding: 1% 0; 
+  text-align: center;
+  margin: 3%;
+}
+
 #start_sub_team {
     text-align: center;
     font-weight: bold;

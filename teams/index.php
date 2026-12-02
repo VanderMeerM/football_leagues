@@ -92,7 +92,7 @@ echo '<div id="top"></div>';
 /*
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
+error_reporting(E_ERROR);
 */
 
 for ($i=0; $i < sizeof($array_of_leagues); $i++) {
@@ -357,6 +357,14 @@ echo'
 
    if ($_GET['id']) {
    include ('../assets/events.php');
+
+  if ($matchStatus === 'FT' || $matchStatus === 'PEN') {
+
+      include('../assets/statistics.php');
+
+  }
+      
+  
    include ('../assets/lineup.php');
    }      
    

@@ -441,74 +441,8 @@ if ( (date('Y') >  ($selected_season + 1)) ||
 
 if ( ($_GET['id']) && ($matchStatus === 'FT' || $matchStatus === 'PEN') ) {
 
-echo '<div class="stats_main_container">';
+include('../assets/statistics.php');
 
-echo '<div class="stats_home">
-
-<div style="padding-left: 2%">';
-
-for ($i=0; $i < sizeof($response['response'][0]['statistics'][0]['statistics']); $i++) {
-
-if (array_key_exists($response['response'][0]['statistics'][0]['statistics'][$i]['type'], $array_statistics)) {
-
-    if ($response['response'][0]['statistics'][0]['statistics'][$i]['type'] === 'Ball Possession') {
-      $perc_bp_home = $response['response'][0]['statistics'][0]['statistics'][$i]['value'];
-    }
-
-  if ($response['response'][0]['statistics'][0]['statistics'][$i]['type'] != 'Ball Possession') {
-
-  echo
-  $array_statistics[$response['response'][0]['statistics'][0]['statistics'][$i]['type']] . ': '
-. $response['response'][0]['statistics'][0]['statistics'][$i]['value']
-  . '<br>';
-  }
-
-
-}}
-
-echo '
-</div>
-</div>
-
-<div class="stats_away">';
-
-for ($i=0; $i < sizeof($response['response'][0]['statistics'][0]['statistics']); $i++) {
-
-if (array_key_exists($response['response'][0]['statistics'][1]['statistics'][$i]['type'], $array_statistics)) {
-
-  if ($response['response'][0]['statistics'][1]['statistics'][$i]['type'] === 'Ball Possession') {
-      $perc_bp_away = $response['response'][0]['statistics'][1]['statistics'][$i]['value'];
-   }
-    
-     if ($response['response'][0]['statistics'][1]['statistics'][$i]['type'] != 'Ball Possession') {
-
-    echo $array_statistics[$response['response'][0]['statistics'][1]['statistics'][$i]['type']] . ': ' 
-    . $response['response'][0]['statistics'][1]['statistics'][$i]['value'] . 
-    '<br>';
-    }
-    
-    }   
-  }
-
-echo '
-</div>
-</div>';
-
-$perc_bp_home = explode('%', $perc_bp_home)[0];
-$perc_bp_away = explode('%', $perc_bp_away)[0];
-
-
-echo '
-
-<div class="graph_bp">
-
-<div>Balbezit</div>
-
-<div style="padding: 0 3%;"> ' . $perc_bp_home . '%</div>
-<hr style="width: '.($perc_bp_home/2).'%;">
-<hr style="width: '.($perc_bp_away/2).'%; height: 2px;">
-<div style="padding: 0 3%;"> ' . $perc_bp_away . '%</div>
-</div>';
   }
   }
 

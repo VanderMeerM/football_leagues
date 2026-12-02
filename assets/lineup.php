@@ -7,6 +7,15 @@
 
 <?php
 
+$home_team_lineup = [];
+$away_team_lineup = [];
+
+$home_startXI = [];
+$away_startXI = [];
+
+$home_sub = [];
+$away_sub = [];
+
 $idx_home = 1;
 $idx_away = 5;
 
@@ -40,7 +49,12 @@ $response_lineup = $response['response'][0]['lineups'];
    }
 }
 
-// Aanvoerders bepalen...
+$array_stat_players = $response['response'][0]['players'][0]['players'];
+//[1]['statistics'][0]['games']['rating']);
+
+// Aanvoerders bepalen (indien aangegeven)...
+
+if ($response['response'][0]['players'][0]) {
 
 $players_home = $response['response'][0]['players'][0]['players'];
 $players_away = $response['response'][0]['players'][1]['players'];
@@ -49,31 +63,24 @@ for ($i=0; $i < sizeof($players_home); $i++) {
    if ($players_home[$i]['statistics'][0]['games']['captain']) {
         $home_captain = $players_home[$i]['player']['id'];
    }
+ 
 }
-
 
 for ($i=0; $i < sizeof($players_away); $i++) {
    if ($players_away[$i]['statistics'][0]['games']['captain']) {
       $away_captain = $players_away[$i]['player']['id'];
    }
+  
 }
-
+}
 
 $num_lineups = sizeof($response_lineup);
 
-$home_team_lineup = [];
-$away_team_lineup = [];
-
-$home_startXI = [];
-$away_startXI = [];
-
-$home_sub = [];
-$away_sub = [];
 
 // Basiselftallen en wisselspelers ophalen..
 
 if (($response_lineup[0]['startXI'] > 0 ) || 
-($response_lineup[0]['startXI'] > 0 )) {
+($response_lineup[1]['startXI'] > 0 )) {
 
 
 // Thuisteam..
@@ -246,12 +253,12 @@ echo '<img id="logo_lineup" src='.$home_team_lineup[0]['logo'].'>';
      for ($i=1; $i < sizeof($home_startXI); $i++) {
         if (explode(':', $home_startXI[$i]['grid'])[0] == $idx_home) {
        echo '
-       <div style="padding: 1% 0; text-align: center;">
+       <div class="container_player">
         <form class="form_lineup_player" method="post" action="../assets/players.php?id='.$home_startXI[$i]['id'].'" target="_blank">
         <img id="pic_player" src="https://media.api-sports.io/football/players/'.$home_startXI[$i]['id'].'.png">
        
         <button id="pointer" type="submit" '. ($home_captain == $home_startXI[$i]['id'] ? 'class="bold_font"' : null) .'>' . $home_startXI[$i]['number'] . '. ' . $home_startXI[$i]['name'] . '
-        </button>              
+        ('. $rating_home_players[$home_startXI[$i]['id']]. ')</button>              
         </form>';
 
           
@@ -292,7 +299,7 @@ echo '</div>';
      for ($i = sizeof($away_startXI); $i > 1; $i--) {
         if (explode(':', $away_startXI[$i]['grid'])[0] == $idx_away) {
        echo '
-       <div style="padding: 1% 0; text-align: center;">
+       <div class="container_player">
         <form class="form_lineup_player" method="post" action="../assets/players.php?id='.$away_startXI[$i]['id'].'" target="_blank">
         <img id="pic_player" src="https://media.api-sports.io/football/players/'.$away_startXI[$i]['id'].'.png">
       
