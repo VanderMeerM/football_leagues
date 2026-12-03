@@ -7,6 +7,12 @@
 
 <?php
 
+
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ERROR);
+
+
 $home_team_lineup = [];
 $away_team_lineup = [];
 
@@ -15,6 +21,8 @@ $away_startXI = [];
 
 $home_sub = [];
 $away_sub = [];
+
+$array_stat_players = []; 
 
 $idx_home = 1;
 $idx_away = 5;
@@ -49,10 +57,8 @@ $response_lineup = $response['response'][0]['lineups'];
    }
 }
 
-$array_stat_players = $response['response'][0]['players'][0]['players'];
-//[1]['statistics'][0]['games']['rating']);
 
-// Aanvoerders bepalen (indien aangegeven)...
+// Aanvoerders bepalen (indien aangegeven) en statistieken afzonderlijke speler ophalen...
 
 if ($response['response'][0]['players'][0]) {
 
@@ -63,6 +69,11 @@ for ($i=0; $i < sizeof($players_home); $i++) {
    if ($players_home[$i]['statistics'][0]['games']['captain']) {
         $home_captain = $players_home[$i]['player']['id'];
    }
+    
+   $array_stat_players += 
+   [
+   $players_home[$i]['player']['id'] => $players_home[$i]['statistics'][0]['games']['rating']
+   ];
  
 }
 
@@ -70,7 +81,7 @@ for ($i=0; $i < sizeof($players_away); $i++) {
    if ($players_away[$i]['statistics'][0]['games']['captain']) {
       $away_captain = $players_away[$i]['player']['id'];
    }
-  
+   
 }
 }
 
@@ -81,7 +92,6 @@ $num_lineups = sizeof($response_lineup);
 
 if (($response_lineup[0]['startXI'] > 0 ) || 
 ($response_lineup[1]['startXI'] > 0 )) {
-
 
 // Thuisteam..
 
@@ -96,6 +106,13 @@ for ($i=0; $i < sizeof($response_lineup[0]['startXI']); $i++) {
     ]);
 }
 
+print_r($array_stat_players);
+
+var_dump(array_find($array_stat_players, function (string $key) {
+   return $key = $home_startXI[0]['id'];
+   }));
+
+
 // Uitteam..
 
 for ($i=0; $i < sizeof($response_lineup[1]['startXI']); $i++) {
@@ -108,6 +125,11 @@ for ($i=0; $i < sizeof($response_lineup[1]['startXI']); $i++) {
     'grid' => $response_lineup[1]['startXI'][$i]['player']['grid']
     ]);
 }
+
+ for ($s=0; $s < sizeof($array_stat_players); $s++) {
+      if ($away_startXI[$s]['id'] == $array_stat_players[$s]['id']) {
+      $away_startXI[$s]['rating'] = $array_stat_players[$s]['rating'];
+      }}
 
 // Wisselspelers thuisteam.. 
 
@@ -218,6 +240,7 @@ echo '<div class="main_container_lineup">
 
 echo '<img id="logo_lineup" src='.$home_team_lineup[0]['logo'].'>';
 
+
 // Keeper thuisteam.. 
       echo 
       '<div class="center_formation">
@@ -255,10 +278,10 @@ echo '<img id="logo_lineup" src='.$home_team_lineup[0]['logo'].'>';
        echo '
        <div class="container_player">
         <form class="form_lineup_player" method="post" action="../assets/players.php?id='.$home_startXI[$i]['id'].'" target="_blank">
-        <img id="pic_player" src="https://media.api-sports.io/football/players/'.$home_startXI[$i]['id'].'.png">
+        <input type="image" id="pic_player" src="https://media.api-sports.io/football/players/'.$home_startXI[$i]['id'].'.png">
        
         <button id="pointer" type="submit" '. ($home_captain == $home_startXI[$i]['id'] ? 'class="bold_font"' : null) .'>' . $home_startXI[$i]['number'] . '. ' . $home_startXI[$i]['name'] . '
-        ('. $rating_home_players[$home_startXI[$i]['id']]. ')</button>              
+        ('. $home_startXI[$i]['rating'] . ')</button>              
         </form>';
 
           
