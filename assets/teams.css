@@ -1158,4 +1158,12 @@ table {
  padding: 0 10%;
 }
 
+.container_player {
+    margin: 0;
+}
+
+#logo_lineup {
+    width: 75px;
+}
+
 }

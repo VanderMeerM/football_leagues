@@ -124,6 +124,7 @@ td {
 
 <?php 
 
+echo $_POST['stats_player_match'];
 
 echo '<br> 
 
