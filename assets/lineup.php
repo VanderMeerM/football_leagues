@@ -7,11 +7,11 @@
 
 <?php
 
-
+/*
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ERROR);
-
+*/
 
 $home_team_lineup = [];
 $away_team_lineup = [];
@@ -26,6 +26,7 @@ $array_stat_players = [];
 
 $idx_home = 1;
 $idx_away = 5;
+$twoteams = 0;
 
 require('../assets/api.php');
 
@@ -58,9 +59,28 @@ $response_lineup = $response['response'][0]['lineups'];
 }
 
 
-// Aanvoerders bepalen (indien aangegeven) en statistieken van spelers ophalen...
-
 if ($response['response'][0]['players'][0]) {
+
+// Statistieken van alle spelers ophalen...
+
+while ($twoteams < 2) {
+
+for ($i=0; $i < sizeof($response['response'][0]['players'][$twoteams]['players']); $i++) {
+
+  $array_stat_players += [$response['response'][0]['players'][$twoteams]['players'][$i]['player']['id'] => 
+      array(
+     'rating' => $response['response'][0]['players'][$twoteams]['players'][$i]['statistics'][0]['games']['rating'], 
+      'buitenspel' => $response['response'][0]['players'][$twoteams]['players'][$i]['statistics'][0]['offsides']['total'],
+      'passes' => $response['response'][0]['players'][$twoteams]['players'][$i]['statistics'][0]['passes']['total'],
+      'duels' => $response['response'][0]['players'][$twoteams]['players'][$i]['statistics'][0]['duels']['total']      
+      )];
+}
+$twoteams++;
+}
+
+
+// Aanvoerders bepalen (indien aangegeven)..
+
 
 $players_home = $response['response'][0]['players'][0]['players'];
 $players_away = $response['response'][0]['players'][1]['players'];
@@ -70,13 +90,6 @@ for ($i=0; $i < sizeof($players_home); $i++) {
         $home_captain = $players_home[$i]['player']['id'];
    }  
 
-   $array_stat_players += [$players_home[$i]['player']['id'] => 
-      array(
-     'rating' => $players_home[$i]['statistics'][0]['games']['rating'], 
-      'buitenspel' => $players_home[$i]['statistics'][0]['offsides']['total'],
-      'passes' => $players_home[$i]['statistics'][0]['passes']['total'],
-      'duels' => $players_home[$i]['statistics'][0]['duels']['total']      
-      )];
 }
 
 for ($i=0; $i < sizeof($players_away); $i++) {
@@ -84,14 +97,6 @@ for ($i=0; $i < sizeof($players_away); $i++) {
       $away_captain = $players_away[$i]['player']['id'];
    }
 
-   $array_stat_players += [$players_away[$i]['player']['id'] => 
-      array(
-      'rating' => $players_away[$i]['statistics'][0]['games']['rating'], 
-      'buitenspel' => $players_away[$i]['statistics'][0]['offsides']['total'],
-      'passes' => $players_away[$i]['statistics'][0]['passes']['total'],
-      'duels' => $players_away[$i]['statistics'][0]['duels']['total']
-      )];
-   
 }
 }
 
@@ -112,7 +117,8 @@ for ($i=0; $i < sizeof($response_lineup[0]['startXI']); $i++) {
     'name' => $response_lineup[0]['startXI'][$i]['player']['name'],
     'number' => $response_lineup[0]['startXI'][$i]['player']['number'],
     'position' => $response_lineup[0]['startXI'][$i]['player']['pos'],
-    'grid' => $response_lineup[0]['startXI'][$i]['player']['grid']
+    'grid' => $response_lineup[0]['startXI'][$i]['player']['grid'], 
+    'opponent' => $response_lineup[1]['team']['name']
     ]);
 }
 
@@ -126,7 +132,8 @@ for ($i=0; $i < sizeof($response_lineup[1]['startXI']); $i++) {
     'name' => $response_lineup[1]['startXI'][$i]['player']['name'],
     'number' => $response_lineup[1]['startXI'][$i]['player']['number'],
     'position' => $response_lineup[1]['startXI'][$i]['player']['pos'],
-    'grid' => $response_lineup[1]['startXI'][$i]['player']['grid']
+    'grid' => $response_lineup[1]['startXI'][$i]['player']['grid'], 
+    'opponent' => $response_lineup[0]['team']['name']
     ]);
 }
 
@@ -139,7 +146,9 @@ for ($i=0; $i < sizeof($response_lineup[0]['substitutes']); $i++) {
     'id' => $response_lineup[0]['substitutes'][$i]['player']['id'],
     'name' => $response_lineup[0]['substitutes'][$i]['player']['name'],
     'number' => $response_lineup[0]['substitutes'][$i]['player']['number'],
-    'position' => $response_lineup[0]['substitutes'][$i]['player']['pos']
+    'position' => $response_lineup[0]['substitutes'][$i]['player']['pos'], 
+    'opponent' => $response_lineup[1]['team']['name']
+
     ]);
 }
 
@@ -151,7 +160,9 @@ for ($i=0; $i < sizeof($response_lineup[1]['substitutes']); $i++) {
     'id' => $response_lineup[1]['substitutes'][$i]['player']['id'],
     'name' => $response_lineup[1]['substitutes'][$i]['player']['name'],
     'number' => $response_lineup[1]['substitutes'][$i]['player']['number'],
-    'position' => $response_lineup[1]['substitutes'][$i]['player']['pos']
+    'position' => $response_lineup[1]['substitutes'][$i]['player']['pos'], 
+    'opponent' => $response_lineup[0]['team']['name']
+
     ]);
 }
 
@@ -230,7 +241,7 @@ for ($i=1; $i<strlen($lineup_lines_away); $i++) {
   </div>'; 
 
   
-  $prevent_loop = true;
+$prevent_loop = true;
 
 echo '<div class="main_container_lineup">
 
@@ -253,19 +264,33 @@ duels: ' . $array_stat_players[$home_startXI[0]['id']]['duels'] . '';
       title="'. (array_key_exists($home_startXI[0]['id'], $array_stat_players) ? $stats_keeper_home : null) .'">
       <div>
       <form class="form_lineup_player" method="post" action="../assets/players.php?id='.$home_startXI[0]['id'].'" target="_blank">
+      <input type="hidden" value="'.$stats_keeper_home.'" name="stats_player_match">
+         <input type="hidden" value="'.$home_startXI[0]['opponent'].'" name="opponent">
+
       <img id="pic_player" src="https://media.api-sports.io/football/players/'.$home_startXI[0]['id'].'.png">
        
       <button id="pointer" type="submit" '. ($home_captain == $home_startXI[0]['id'] ? 'class="bold_font"' : null) .'>' . $home_startXI[0]['number'] . '. ' . $home_startXI[0]['name'] . '
-       <strong>(K)</strong></button>
-        </form>';
+      (K)</button></form>';
        
-        for ($s= 0; $s< sizeof($all_team_subst); $s++) {
-         if ($home_startXI[0]['id'] == $all_team_subst[$s]['id']) { 
+      
+      // Bij keeperwissel.. 
+
+      for ($s= 0; $s< sizeof($all_team_subst); $s++) {
+        if ($home_startXI[0]['id'] == $all_team_subst[$s]['id']) { 
+
+      $stats_keeper_assist_home =  '
+      rating: ' . $array_stat_players[$home_startXI[0]['id']]['rating'] . '&#013; 
+      buitenspel: ' . $array_stat_players[$home_startXI[0]['id']]['buitenspel'] . '&#013; 
+      passes: ' . $array_stat_players[$home_startXI[0]['id']]['passes'] . '&#013; 
+      duels: ' . $array_stat_players[$home_startXI[0]['id']]['duels'] . ''; 
 
            echo '<form class="form_lineup_player" 
-           title="'. (array_key_exists($all_team_subst[$s]['assist_id'], $array_stat_players) ? 'geen data' : null) .'" 
+           title="'. (array_key_exists($all_team_subst[$s]['assist_id'], $array_stat_players) ? $stats_keeper_assist_home : null) .'" 
 
            method="post" action="../assets/players.php?id='. $all_team_subst[$s]['assist_id'] .'" target="_blank">
+             <input type="hidden" value="'.$stats_keeper_assist_home.'" name="stats_player_match">
+                <input type="hidden" value="'.$home_startXI[0]['opponent'].'" name="opponent">
+
             <button type="submit" id="pointer">(' . $all_team_subst[$s]['elapsed'] . '"- ' . $all_team_subst[$s]['assist_name'] . ')</button>
                </form>';
 
@@ -285,31 +310,47 @@ duels: ' . $array_stat_players[$home_startXI[0]['id']]['duels'] . '';
    
      for ($i=1; $i < sizeof($home_startXI); $i++) {
 
-      $stats_player_home =  'rating: ' . $array_stat_players[$home_startXI[$i]['id']]['rating'] . '&#013; 
+      $stats_player_home =  '
+      rating: ' . $array_stat_players[$home_startXI[$i]['id']]['rating'] . '&#013; 
       buitenspel: ' . $array_stat_players[$home_startXI[$i]['id']]['buitenspel'] . '&#013; 
       passes: ' . $array_stat_players[$home_startXI[$i]['id']]['passes'] . '&#013; 
       duels: ' . $array_stat_players[$home_startXI[$i]['id']]['duels'] . ''; 
 
+
         if (explode(':', $home_startXI[$i]['grid'])[0] == $idx_home) {
        echo '
        <div class="container_player" 
-      title="'. (array_key_exists($home_startXI[$i]['id'], $array_stat_players) ? $stats_player_home : null) .'">
+         title="'. (array_key_exists($home_startXI[$i]['id'], $array_stat_players) ? $stats_player_home : null) .'">
         <form class="form_lineup_player" method="post" action="../assets/players.php?id='.$home_startXI[$i]['id'].'" target="_blank">
-        <input type="hidden" value="'.$home_startXI[$i]['id'].'" name="stats_player_match">
+        <input type="hidden" value="'.$stats_player_home.'" name="stats_player_match">
+        <input type="hidden" value="'.$home_startXI[$i]['opponent'].'" name="opponent">
+
         <input type="image" id="pic_player" src="https://media.api-sports.io/football/players/'.$home_startXI[$i]['id'].'.png">
        
         <button id="pointer" type="submit" '. ($home_captain == $home_startXI[$i]['id'] ? 'class="bold_font"' : null) .'>' . $home_startXI[$i]['number'] . '. ' . $home_startXI[$i]['name'] . '
        </button></form>';
 
           
+       // Wisselspeler..
+
       for ($s= 0; $s< sizeof($all_team_subst); $s++) {
+
          if ($home_startXI[$i]['id'] == $all_team_subst[$s]['id']) { 
+
+         $stats_assist_home =  '
+         rating: ' . $array_stat_players[$all_team_subst[$s]['assist_id']]['rating'] . '&#013; 
+         buitenspel: ' . $array_stat_players[$all_team_subst[$s]['assist_id']]['buitenspel'] . '&#013; 
+         passes: ' . $array_stat_players[$all_team_subst[$s]['assist_id']]['passes'] . '&#013; 
+         duels: ' . $array_stat_players[$all_team_subst[$s]['assist_id']]['duels'] . ''; 
 
             echo '<form class="form_lineup_player" 
             
-            title="'. (array_key_exists($all_team_subst[$s]['assist_id'], $array_stat_players) ? 'geen data' : null) .'"
+            title="'. (array_key_exists($all_team_subst[$s]['assist_id'], $array_stat_players) ? $stats_assist_home : null) .'"
 
             method="post" action="../assets/players.php?id='. $all_team_subst[$s]['assist_id'] .'" target="_blank">
+               <input type="hidden" value="'.$stats_assist_home.'" name="stats_player_match">
+               <input type="hidden" value="'.$home_startXI[$i]['opponent'].'" name="opponent">
+
                 <button type="submit" id="pointer">(' . $all_team_subst[$s]['elapsed'] . '"- ' . $all_team_subst[$s]['assist_name'] . ')</button>
                </form>';
             }
@@ -323,6 +364,7 @@ duels: ' . $array_stat_players[$home_startXI[0]['id']]['duels'] . '';
      }
 
 echo '</div>';
+
 
  // Opstelling uitteam..
 
@@ -342,7 +384,6 @@ echo '</div>';
 
      for ($i = sizeof($away_startXI); $i > 1; $i--) {
 
-
       $stats_player_away =  'rating: ' . $array_stat_players[$away_startXI[$i]['id']]['rating'] . '&#013; 
       buitenspel: ' . $array_stat_players[$away_startXI[$i]['id']]['buitenspel'] . '&#013; 
       passes: ' . $array_stat_players[$away_startXI[$i]['id']]['passes'] . '&#013; 
@@ -351,18 +392,35 @@ echo '</div>';
       if (explode(':', $away_startXI[$i]['grid'])[0] == $idx_away) {
        echo '
        <div class="container_player" 
-      title="'. (array_key_exists($away_startXI[$i]['id'], $array_stat_players) ? $stats_player_away : null) .'"
+      title="'. (array_key_exists($away_startXI[$i]['id'], $array_stat_players) ? $stats_player_away : null) .'">
        
         <form class="form_lineup_player" method="post" action="../assets/players.php?id='.$away_startXI[$i]['id'].'" target="_blank">
+        <input type="hidden" value="'.$stats_player_away.'" name="stats_player_match">
+        <input type="hidden" value="'.$away_startXI[$i]['opponent'].'" name="opponent">
+
         <img id="pic_player" src="https://media.api-sports.io/football/players/'.$away_startXI[$i]['id'].'.png">
       
         <button id="pointer" type="submit" '. ($away_captain == $away_startXI[$i]['id'] ? 'class="bold_font"' : null) .'>' . $away_startXI[$i]['number'] . '. ' . $away_startXI[$i]['name'] . '
         </button></form>';
       
+        // Wisselspeler.. 
+
         for ($s= 0; $s< sizeof($all_team_subst); $s++) {
+
          if ($away_startXI[$i]['id'] == $all_team_subst[$s]['id']) { 
 
-         echo '<form class="form_lineup_player" title= "'.$all_team_subst[$s]['assist_id'].'" method="post" action="../assets/players.php?id='. $all_team_subst[$s]['assist_id'] .'" target="_blank">
+         $stats_assist_away =  'rating: ' . $array_stat_players[$all_team_subst[$s]['assist_id']]['rating'] . '&#013; 
+         buitenspel: ' . $array_stat_players[$all_team_subst[$s]['assist_id']]['buitenspel'] . '&#013; 
+         passes: ' . $array_stat_players[$all_team_subst[$s]['assist_id']]['passes'] . '&#013; 
+         duels: ' . $array_stat_players[$all_team_subst[$s]['assist_id']]['duels'] . ''; 
+
+
+         echo '<form class="form_lineup_player" 
+               title= "'.$stats_assist_away.'"
+               method="post" action="../assets/players.php?id='. $all_team_subst[$s]['assist_id'] .'" target="_blank">
+               <input type="hidden" value="'.$stats_assist_away.'" name="stats_player_match">
+                <input type="hidden" value="'.$away_startXI[$i]['opponent'].'" name="opponent">
+
                 <button type="submit" id="pointer">(' . $all_team_subst[$s]['elapsed'] . '"- ' . $all_team_subst[$s]['assist_name'] . ')</button>
                </form>';
             }
@@ -386,17 +444,25 @@ duels: ' . $array_stat_players[$away_startXI[0]['id']]['duels'] . '';
       title="'. (array_key_exists($away_startXI[0]['id'], $array_stat_players) ? $stats_keeper_away : null) .'">
       <div>
       <form class="form_lineup_player" method="post" action="../assets/players.php?id='.$away_startXI[0]['id'].'" target="_blank">
+       <input type="hidden" value="'.$stats_keeper_away.'" name="stats_player_match">
+        <input type="hidden" value="'.$away_startXI[0]['opponent'].'" name="opponent">
+
       <img id="pic_player" src="https://media.api-sports.io/football/players/'.$away_startXI[0]['id'].'.png">
       
        <button id="pointer" type="submit" '. ($away_captain == $away_startXI[0]['id'] ? 'class="bold_font" ' : null) .'>' . $away_startXI[0]['number'] . '. ' . $away_startXI[0]['name'] . '
-       <strong>(K)</strong>
-      </button></form>';
+       (K)</button></form>';
       
+
+       // Bij keeperwissel..
+
       for ($s= 0; $s< sizeof($all_team_subst); $s++) {
 
          if ($away_startXI[0]['id'] == $all_team_subst[$s]['id']) { 
              
-         echo '<form class="form_lineup_player" title= "'.$all_team_subst[$s]['assist_id'].'" method="post" action="../assets/players.php?id='. $all_team_subst[$s]['assist_id'] .'" target="_blank">
+         echo '<form class="form_lineup_player" title= "'. $stats_keeper_away .'" method="post" action="../assets/players.php?id='. $all_team_subst[$s]['assist_id'] .'" target="_blank">
+          
+               <input type="hidden" value="'.$away_startXI[0]['opponent'].'" name="opponent">
+
             <button type="submit" id="pointer">(' . $all_team_subst[$s]['elapsed'] . '"- ' . $all_team_subst[$s]['assist_name'] . ')</button>
             </form>';
             }

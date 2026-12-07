@@ -2,7 +2,8 @@
 <?php 
 
 $response_statistics = $response['response'][0]['statistics'];
-
+$array_stats_home = [];
+$array_stats_away = [];
 
 echo '<div class="stats_main_container">';
 
@@ -20,15 +21,20 @@ if (array_key_exists($response_statistics[0]['statistics'][$i]['type'], $array_s
 
   if ($response_statistics[0]['statistics'][$i]['type'] != 'Ball Possession') {
 
-  echo
-  $array_statistics[$response_statistics[0]['statistics'][$i]['type']] . ': '
-. $response_statistics[0]['statistics'][$i]['value']
-  . '<br>';
-  }
+  $array_stats_home += [
+    $array_statistics[$response_statistics[0]['statistics'][$i]['type']] => $response_statistics[0]['statistics'][$i]['value']];
 
+ }
 
 }}
 
+ksort($array_stats_home);
+
+  foreach($array_stats_home as $key => $value) {
+    echo $key . ': ' . $value  . '<br>';
+  }
+
+  
 echo '
 </div>
 </div>
@@ -45,13 +51,24 @@ if (array_key_exists($response_statistics[1]['statistics'][$i]['type'], $array_s
     
      if ($response_statistics[1]['statistics'][$i]['type'] != 'Ball Possession') {
 
-    echo $array_statistics[$response_statistics[1]['statistics'][$i]['type']] . ': ' 
-    . $response_statistics[1]['statistics'][$i]['value'] . 
-    '<br>';
+    $array_stats_away += [
+    $array_statistics[$response_statistics[1]['statistics'][$i]['type']] => $response_statistics[1]['statistics'][$i]['value']];
+  
     }
     
     }   
   }
+
+ksort($array_stats_away);
+
+  foreach($array_stats_away as $key => $value) {
+    if ($key === 'Passes') {
+      echo $key . ': ' . $value  .' / <br>';
+    } else {
+    echo $key . ': ' . $value  .'<br>';
+    }
+   }
+  
 
 echo '
 </div>
@@ -78,3 +95,4 @@ echo '
 </div>';
 
 }
+

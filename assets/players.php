@@ -103,6 +103,24 @@ $response_player_teams = json_decode($response_player_teams, true);
 
 <style>
 
+.center {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.8;
+    justify-content: center;
+    max-width: 350px;
+    margin: auto;
+    font-family: Arial;
+
+}
+
+#results, 
+#stats {
+    padding: 5% 2% 0;
+    background-color: #e4dbdb;
+
+}
+
 table {
     margin: 80px auto;
     width: 30%;
@@ -124,12 +142,23 @@ td {
 
 <?php 
 
-echo $_POST['stats_player_match'];
+echo '
+<table>';
 
-echo '<br> 
+if ($_POST['opponent']) {
 
-<table>
+echo '
+<div class="center">
+<div id="results">
+<u>Resultaten tegen '.$_POST['opponent']. '</u>
+</div>
+<div id="stats">'
+. $_POST['stats_player_match'] . '
+</div>
+</div>';
+}
 
+echo '
 <tr>
 <td colspan="2">
 <img src='. $response_player['response'][0]['player']['photo'] .'>
