@@ -382,7 +382,7 @@ echo '</div>';
    
    echo '<div class="center_formation">';
 
-     for ($i = sizeof($away_startXI); $i > 1; $i--) {
+     for ($i = sizeof($away_startXI); $i >= 1; $i--) {
 
       $stats_player_away =  'rating: ' . $array_stat_players[$away_startXI[$i]['id']]['rating'] . '&#013; 
       buitenspel: ' . $array_stat_players[$away_startXI[$i]['id']]['buitenspel'] . '&#013; 
