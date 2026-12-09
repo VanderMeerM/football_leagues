@@ -46,7 +46,13 @@ $array_leagues_countries =
   'Portugal' => [94]  
 ];
 
+/*Gedaan: 
+int. leagues
+ 88, 89, 90
+ 78, 79, 
+ 179
 
+*/
 // In league (reguliere competities tonen)..
 // 357 = Ierse competitie
 $array_reg_leagues = [88, 89, 78, 79, 80, 135, 140, 94, 39, 40, 179, 408, 61, 144];  

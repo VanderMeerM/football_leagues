@@ -12,13 +12,6 @@ document.addEventListener("visibilitychange", function() {
 
 <?php 
 
-/*
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-*/
-
-
 // Alle wedstrijden van thuis-team ophalen over alle seizoenen (eigenlijk zelfde werking als in Teams)..
 
 include('../assets/getTZ.php');
