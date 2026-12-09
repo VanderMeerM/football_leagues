@@ -439,11 +439,11 @@ if ( (date('Y') >  ($selected_season + 1)) ||
 }}
 
 
-if ( ($_GET['id']) && ($matchStatus === 'FT' || $matchStatus === 'PEN') ) {
+//if ( ($_GET['id']) && ($matchStatus === 'FT' || $matchStatus === 'PEN') ) {
 
 include('../assets/statistics.php');
 
-  }
+ 
   }
 
 

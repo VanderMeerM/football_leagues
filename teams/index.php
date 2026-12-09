@@ -358,13 +358,10 @@ echo'
    if ($_GET['id']) {
    include ('../assets/events.php');
 
-  if ($matchStatus === 'FT' || $matchStatus === 'PEN') {
+ // if ($matchStatus === 'FT' || $matchStatus === 'PEN') {
 
-      include('../assets/statistics.php');
+  include('../assets/statistics.php');
 
-  }
-      
-  
    include ('../assets/lineup.php');
    }      
    

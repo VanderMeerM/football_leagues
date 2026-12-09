@@ -108,7 +108,7 @@ $response_player_teams = json_decode($response_player_teams, true);
     flex-direction: column;
     line-height: 1.8;
     justify-content: center;
-    max-width: 350px;
+    width: fit-content;
     margin: auto;
     font-family: Arial;
 
@@ -117,7 +117,8 @@ $response_player_teams = json_decode($response_player_teams, true);
 #results, 
 #stats {
     padding: 5% 2% 0;
-    background-color: #e4dbdb;
+    background-color: black;
+    color: white;
 
 }
 
@@ -142,6 +143,18 @@ td {
 
 <?php 
 
+$rating = explode('buitenspel:', $_POST['stats_player_match'])[0];
+
+$offside = explode('passes:', $_POST['stats_player_match'])[0];
+$offside = str_replace($rating,'',$offside);
+
+$passes = explode('duels', $_POST['stats_player_match'])[0];
+$passes = str_replace([$offside, $rating], '', $passes);
+
+$duels = explode('duels', $_POST['stats_player_match'])[1];
+$duels = 'duels' . $duels;
+
+
 echo '
 <table>';
 
@@ -153,8 +166,11 @@ echo '
 <u>Resultaten tegen '.$_POST['opponent']. '</u>
 </div>
 <div id="stats">'
-. $_POST['stats_player_match'] . '
-</div>
+. $rating . '<br>'
+. $offside . '<br>'
+. $passes . '<br>'
+. $duels . '<br>'
+ . '</div>
 </div>';
 }
 
