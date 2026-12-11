@@ -18,11 +18,11 @@
 
 <?php
 
-/*
+
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-*/
+error_reporting(E_ERROR);
+
 ?>
 
 <script>
@@ -349,12 +349,18 @@ else {
            '<br>'; 
           
           
-           // Wedstrijd opslaan nadat deze een dag in het verleden ligt..
-/*
+          // Wedstrijd opslaan nadat deze een dag in het verleden ligt..
+
+     /*
           if ( (!file_exists($json_fixture)) &&
             (date('d-m-Y', $response['response'][$i]['fixture']['timestamp'])) < 
               date('d-m-Y', strtotime('today')) &&
-                ($response['response'][$i]['fixture']['status']['short'] === 'FT')  )
+                ( 
+                  ($response['response'][$i]['fixture']['status']['short'] === 'FT') ||
+                  ($response['response'][$i]['fixture']['status']['short'] === 'PEN') 
+
+                  )
+                  )
 
           {
     
@@ -364,7 +370,8 @@ else {
    
            fclose($json_file_fixture);
                 
-           }*/
+           }
+      */
  
         }
                 
@@ -439,12 +446,13 @@ if ( (date('Y') >  ($selected_season + 1)) ||
 }}
 
 
-//if ( ($_GET['id']) && ($matchStatus === 'FT' || $matchStatus === 'PEN') ) {
+if ($_GET['id']) { //} && ($matchStatus === 'FT' || $matchStatus === 'PEN') ) {
 
 include('../assets/statistics.php');
 
+}
  
-  }
+}
 
 
  if ( (sizeof($matchesInRound) > 3) || ($_GET['id']) ) {

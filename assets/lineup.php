@@ -30,11 +30,13 @@ $twoteams = 0;
 
 require('../assets/api.php');
 
-if ($_GET['id'] && file_exists($json_lineup_path)) {
+if ($_GET['id'] && file_exists($json_fixture)) {
 
- $response_json_lineup = file_get_contents($json_lineup_path, true);
+$response_json_lineup = file_get_contents($json_fixture, true);
 
- $response_lineup = json_decode($response_json_lineup, true);
+$response_lineup = json_decode($response_json_lineup, true);
+
+$response_lineup = $response_lineup['response'][0]['lineups'];
 
 }
 
@@ -42,24 +44,10 @@ else {
  
 $response_lineup = $response['response'][0]['lineups'];
 
-
-// Sla opstelling op als wedstrijd bestaat... 
-
-    if ( file_exists($json_fixture) && (!file_exists($json_lineup_path)) )
-
-  {
-
-   $json_file_lineup = fopen($json_lineup_path, "w");
-    
-   fwrite($json_file_lineup, json_encode($response_lineup));
-    
-   fclose($json_file_lineup);
-    
-   }
 }
 
-
 if ($response['response'][0]['players'][0]) {
+
 
 // Statistieken van alle spelers ophalen...
 
@@ -273,7 +261,7 @@ duels: ' . $array_stat_players[$home_startXI[0]['id']]['duels'] . '';
       (K)</button></form>';
        
       
-      // Bij keeperwissel.. 
+   // Bij keeperwissel.. 
 
       for ($s= 0; $s< sizeof($all_team_subst); $s++) {
         if ($home_startXI[0]['id'] == $all_team_subst[$s]['id']) { 
@@ -331,7 +319,7 @@ duels: ' . $array_stat_players[$home_startXI[0]['id']]['duels'] . '';
        </button></form>';
 
           
-       // Wisselspeler..
+    // Wisselspeler..
 
       for ($s= 0; $s< sizeof($all_team_subst); $s++) {
 
@@ -378,6 +366,8 @@ echo '</div>';
       </div>';
 
 
+// Verdere opstelling uitteam..
+
     while ($idx_away > 1) {
    
    echo '<div class="center_formation">';
@@ -403,7 +393,7 @@ echo '</div>';
         <button id="pointer" type="submit" '. ($away_captain == $away_startXI[$i]['id'] ? 'class="bold_font"' : null) .'>' . $away_startXI[$i]['number'] . '. ' . $away_startXI[$i]['name'] . '
         </button></form>';
       
-        // Wisselspeler.. 
+   // Wisselspeler.. 
 
         for ($s= 0; $s< sizeof($all_team_subst); $s++) {
 
@@ -438,8 +428,9 @@ buitenspel: ' . $array_stat_players[$away_startXI[0]['id']]['buitenspel'] . '&#0
 passes: ' . $array_stat_players[$away_startXI[0]['id']]['passes'] . '&#013; 
 duels: ' . $array_stat_players[$away_startXI[0]['id']]['duels'] . ''; 
 
-     // Keeper uitteam.. 
-   echo 
+ // Keeper uitteam.. 
+
+    echo 
       '<div class="center_formation" 
       title="'. (array_key_exists($away_startXI[0]['id'], $array_stat_players) ? $stats_keeper_away : null) .'">
       <div>
@@ -453,7 +444,7 @@ duels: ' . $array_stat_players[$away_startXI[0]['id']]['duels'] . '';
        (K)</button></form>';
       
 
-       // Bij keeperwissel..
+   // Bij keeperwissel..
 
       for ($s= 0; $s< sizeof($all_team_subst); $s++) {
 

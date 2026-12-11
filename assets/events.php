@@ -193,21 +193,5 @@ $away_team_goals = [];
        echo '
       </table> 
        </div>';
-    
-
-       // Event opslaan als de wedstrijd ook is opgeslagen (en dus minstens een dag in het verleden ligt..)
-
-       if  (file_exists($json_fixture)) 
-
-     {
-
-      $json_file_event = fopen($json_events_path, "w");
-
-      fwrite($json_file_event, json_encode($response_event));
-
-      fclose($json_file_event);
-           
-      }
-
-         
+             
 ?>
