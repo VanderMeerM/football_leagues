@@ -7,7 +7,7 @@ if (!$_COOKIE['fb_timezone']) {
 
 <script>
 const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-const expTime = new Date().getTime() + (86400 * 30);
+const expTime = new Date().getSeconds() + 600;
 document.cookie = `fb_timezone=${timeZone}; expires= ${expTime}; path=/`;
 window.location.reload();
 </script>
