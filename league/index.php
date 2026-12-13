@@ -46,6 +46,7 @@ include('../assets/translations.php');
 
 include('../assets/getTZ.php');
 
+
 // Controleer of er al een seizoen (uit het verleden) is opgeslagen..
 
 if (!$_GET['id'] && file_exists($json_league_season_path)) {
@@ -191,12 +192,7 @@ if ($numGames > 0 ) {
   for ($i = 0; $i < $numGames; $i++) {
 
   if (!$prevent_loop) {
-  $homeTeam = $response['response'][$i]['teams']['home']['name'];
-  $awayTeam = $response['response'][$i]['teams']['away']['name'];
-  $matchId = $response['response'][$i]['fixture']['id'];
-  $matchStatus = $response['response'][$i]['fixture']['status']['short'];
-  $elapsed = $response['response'][$i]['fixture']['status']['elapsed'] + $response['response'][$i]['fixture']['status']['extra'];
-
+ 
   $selectedround_int_leagues = $response['response'][$i]['league']['round']; 
   $selectedround = intval(explode(' ', $response['response'][$i]['league']['round'])[3]);
   
@@ -230,12 +226,35 @@ if ($numGames > 0 ) {
    
    }
 
-if ( ($round_to_select == $selectedround) || ($round_to_select === $selectedround_int_leagues) 
-  || ($round_to_select === 'Playoffs') ) {
-    
-  array_push($matchesInRound, $response['response'][$i]);
 
-  $date = date('d-m-Y', $response['response'][$i]['fixture']['timestamp']); 
+if ( 
+  ( 
+    ($round_to_select == $selectedround) || ($round_to_select === $selectedround_int_leagues) 
+  || ($round_to_select === 'Playoffs') 
+  ) &&
+  (!array_key_exists($response['response'][$i]['fixture']['status']['short'], $status)) 
+  ) 
+{
+    
+// Live wedstrijden vooraan in array plaatsen.. 
+
+  array_push($matchesInRound, $response['response'][$i]);
+  }
+  }}
+
+  $matchesInRound = array_merge($matches_live, $matchesInRound);
+  
+  if ($matchesInRound > 0) {
+
+    for ($i=0; $i<sizeof($matchesInRound); $i++) {
+
+  $homeTeam = $matchesInRound[$i]['teams']['home']['name'];
+  $awayTeam = $matchesInRound[$i]['teams']['away']['name'];
+  $matchId = $matchesInRound[$i]['fixture']['id'];
+  $matchStatus = $matchesInRound[$i]['fixture']['status']['short'];
+  $elapsed = $matchesInRound[$i]['fixture']['status']['elapsed'] + $matchesInRound[$i]['fixture']['status']['extra'];
+
+  $date = date('d-m-Y', $matchesInRound[$i]['fixture']['timestamp']); 
 
   echo '<div style="display: flex; flex-direction: column;">';
 
@@ -254,14 +273,15 @@ else {
 
      if (!$_GET['id']) {
 
-        echo '<a style="background-color: '. (date('d-m-Y') === $date ? 'var(--bg_today_match)' : null).'" href="' . explode('/index.php', $_SERVER['PHP_SELF'])[0] . '?id=' . $matchId . '">';
+        echo '<a style="background-color: '. (date('d-m-Y') === $date ? 'var(--bg_today_match)' : null).'" href="' . explode('/index.php', $_SERVER['PHP_SELF'])[0] . '?id=' . $matchesInRound[$i]['fixture']['id'] . '">';
     }  
 
+ 
   echo '
   <div class="country_container">
  
  <div class="flag_container' . (date('d-m-Y') === $date ? ' black_color' : ' white_color') .'">
-  <img src="'.$response['response'][$i]['teams']['home']['logo'] . '"/>
+  <img src="'.$matchesInRound[$i]['teams']['home']['logo'] . '"/>
   <p>
    ' . (array_key_exists($homeTeam, $array_countries) ? $array_countries[$homeTeam] : $homeTeam). '
   </div>
@@ -271,29 +291,29 @@ else {
       
       if (!array_key_exists($matchStatus, $status)) {
                   
-         if ($_GET['id']) { echo $response['response'][$i]['fixture']['venue']['name'] . '<br>'; }
+         if ($_GET['id']) { echo $matchesInRound[$i]['fixture']['venue']['name'] . '<br>'; }
 
-         if (!$_GET['id'])  { echo $response['response'][$i]['fixture']['venue']['city'] . '<br>'; }
+         if (!$_GET['id'])  { echo $matchesInRound[$i]['fixture']['venue']['city'] . '<br>'; }
 
          echo $date . ' ';
-         echo date('H:i', $response['response'][$i]['fixture']['timestamp'])  . '<br>'; 
+         echo date('H:i', $matchesInRound[$i]['fixture']['timestamp'])  . '<br>'; 
 
           if ($matchStatus === 'PEN') {
             
-            if ($response['response'][$i]['teams']['home']['winner'] == 1) { 
+            if ($matchesInRound[$i]['teams']['home']['winner'] == 1) { 
                 echo '<div class=
                ' .(date('d-m-Y') === $date ? "black_color" : "white_color") .'>
                  ' . (array_key_exists($homeTeam, $array_countries) ? $array_countries[$homeTeam] : $homeTeam). '
                 w.n.s. <br>'; 
                 }
-                elseif ($response['response'][$i]['teams']['away']['winner'] == 1) { 
+                elseif ($matchesInRound[$i]['teams']['away']['winner'] == 1) { 
                    echo '<div class=
                   ' .(date('d-m-Y') === $date ? "black_color" : "white_color") .'>
                   ' . (array_key_exists($awayTeam, $array_countries) ? $array_countries[$awayTeam] : $awayTeam). '
                    w.n.s.<br>'; 
                 } 
-                 echo '(' . $response['response'][$i]['score']['penalty']['home']. ' - 
-                ' .$response['response'][$i]['score']['penalty']['away'] . ')</div>';
+                 echo '(' . $matchesInRound[$i]['score']['penalty']['home']. ' - 
+                ' .$matchesInRound[$i]['score']['penalty']['away'] . ')</div>';
                
           }
      
@@ -325,18 +345,18 @@ else {
          echo '         
          <div class="score" ' . (!array_key_exists($matchStatus, $status)? 'style="padding-top: 10%"' :null) . '>' .
         '<div class="score_home ' 
-        . (!is_null($response['response'][$i]['goals']['home']) ? 'pd_score' : null) . 
-        ((!array_key_exists($matchStatus, $status) && $response['response'][$i]['goals']['home'] !=0) ? 
+        . (!is_null($matchesInRound[$i]['goals']['home']) ? 'pd_score' : null) . 
+        ((!array_key_exists($matchStatus, $status) && $matchesInRound[$i]['goals']['home'] !=0) ? 
         ' background_score_small_screens padding_background_score_small_screens' : null) .  
-        '">' . $response['response'][$i]['goals']['home'] . '</div>' . 
+        '">' . $matchesInRound[$i]['goals']['home'] . '</div>' . 
         
           '<div class="vs ' . (date('d-m-Y') === $date ? ' black_color' : ' white_color') .'"> - </div>
         
         <div class="score_away '
-        . (!is_null($response['response'][$i]['goals']['away']) ? 'pd_score' : null) .
-          ((!array_key_exists($matchStatus, $status) && $response['response'][$i]['goals']['away'] !=0)? 
+        . (!is_null($matchesInRound[$i]['goals']['away']) ? 'pd_score' : null) .
+          ((!array_key_exists($matchStatus, $status) && $matchesInRound[$i]['goals']['away'] !=0)? 
           ' background_score_small_screens padding_background_score_small_screens' : null) .  
-        '">'. $response['response'][$i]['goals']['away'] . '</div>
+        '">'. $matchesInRound[$i]['goals']['away'] . '</div>
           
         </div>
         </div>';
@@ -345,7 +365,7 @@ else {
         if ($_GET['id']) { 
 
             echo '<p><div class="stscore_ref">
-            <img id="ref" src="../img/ref.png">' . '<br> ' . explode(',', $response['response'][$i]['fixture']['referee'])[0] . 
+            <img id="ref" src="../img/ref.png">' . '<br> ' . explode(',', $matchesInRound[$i]['fixture']['referee'])[0] . 
            '<br>'; 
           
           
@@ -353,11 +373,11 @@ else {
 
      /*
           if ( (!file_exists($json_fixture)) &&
-            (date('d-m-Y', $response['response'][$i]['fixture']['timestamp'])) < 
+            (date('d-m-Y', $matchesInRound[$i]['fixture']['timestamp'])) < 
               date('d-m-Y', strtotime('today')) &&
                 ( 
-                  ($response['response'][$i]['fixture']['status']['short'] === 'FT') ||
-                  ($response['response'][$i]['fixture']['status']['short'] === 'PEN') 
+                  ($matchesInRound[$i]['fixture']['status']['short'] === 'FT') ||
+                  ($matchesInRound[$i]['fixture']['status']['short'] === 'PEN') 
 
                   )
                   )
@@ -378,8 +398,8 @@ else {
 if ( 
   (in_array($matchStatus, $status_show_halftime))  && 
             (
-             ($response['response'][$i]['goals']['home'])  + 
-             ($response['response'][$i]['goals']['away'] > 0)
+             ($matchesInRound[$i]['goals']['home'])  + 
+             ($matchesInRound[$i]['goals']['away'] > 0)
             ) 
            ){  
 
@@ -387,7 +407,7 @@ if (
       echo '<div>';
        }
   
-  echo '<p class='. (date('d-m-Y') === $date ? 'black_color' : 'white_color') .'> Rust: ' . $response['response'][$i]['score']['halftime']['home'] . ' - ' .$response['response'][$i]['score']['halftime']['away']. '</p>';
+  echo '<p class='. (date('d-m-Y') === $date ? 'black_color' : 'white_color') .'> Rust: ' . $matchesInRound[$i]['score']['halftime']['home'] . ' - ' .$matchesInRound[$i]['score']['halftime']['away']. '</p>';
    
 
     if ($_GET['id']) {
@@ -403,7 +423,7 @@ if (
          
    echo '<div class="country_container">
    <div class="flag_container' . (date('d-m-Y') === $date ? ' black_color' : ' white_color') .'">
-   <img src="'.$response['response'][$i]['teams']['away']['logo'] . '"/>
+   <img src="'.$matchesInRound[$i]['teams']['away']['logo'] . '"/>
    <p>
      ' . (array_key_exists($awayTeam, $array_countries) ? $array_countries[$awayTeam] : $awayTeam). '
    </div>
@@ -452,7 +472,6 @@ include('../assets/statistics.php');
 
 }
  
-}
 
 
  if ( (sizeof($matchesInRound) > 3) || ($_GET['id']) ) {

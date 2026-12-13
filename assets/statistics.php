@@ -5,6 +5,8 @@ $response_statistics = $response['response'][0]['statistics'];
 $array_stats_home = [];
 $array_stats_away = [];
 
+if ($response_statistics !=null) {
+
 echo '<div class="stats_main_container">';
 
 echo '<div class="stats_home">
@@ -30,12 +32,15 @@ if (array_key_exists($response_statistics[0]['statistics'][$i]['type'], $array_s
 
 ksort($array_stats_home);
 
-  $val_tot_home = $array_stats_home['Totaal'];
+ $val_tot_home = $array_stats_home['Totaal'];
  $val_acc_home = $array_stats_home['Passes'];
+
+ if ($val_tot_home) {
  $val_perc = round(($val_acc_home / $val_tot_home), 1) * 100;
+}
 
   foreach($array_stats_home as $key => $value) {
-    if ($key === 'Passes') {
+    if ($key === 'Passes' && $val_perc) {
      
       echo $key . ': ' . $value  .' / '.$val_tot_home.' ('.$val_perc.'%) <br>';
     } else if ($key != 'Totaal') {
@@ -72,10 +77,13 @@ ksort($array_stats_away);
 
  $val_tot_away = $array_stats_away['Totaal'];
  $val_acc_away = $array_stats_away['Passes'];
+
+if ($val_tot_away) {
  $val_perc = round(($val_acc_away / $val_tot_away), 1) * 100;
+}
 
   foreach($array_stats_away as $key => $value) {
-    if ($key === 'Passes') {
+    if ($key === 'Passes' && $val_perc) {
      
       echo $key . ': ' . $value  .' / '.$val_tot_away.' ('.$val_perc.'%) <br>';
     } else if ($key != 'Totaal') {
@@ -110,4 +118,4 @@ echo '
 </div>';
 
 }
-
+}
