@@ -438,7 +438,9 @@ echo
   
    if ( (sizeof($matches_on_selected_day) > 3) || ($_GET['id']) ) {
   echo '
-  <div id="arrow_up">↑</div>';
+  <div id="arrow_up">↑</div>
+  <div style="margin: 2%;"></div>';
+
 };
 
    if ($_GET['id']) {

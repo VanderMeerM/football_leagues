@@ -49,8 +49,10 @@ $array_leagues_countries =
 /*Gedaan: 
 int. leagues
  88, 89, 90
- 78, 79, 
+ 78, 79, 80, 
  179
+ 408
+ 61
 
 */
 // In league (reguliere competities tonen)..
