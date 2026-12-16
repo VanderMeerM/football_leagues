@@ -16,7 +16,7 @@ echo "
 
  echo 
 '<div class="menubuttons">
-<li><a href= "../penalty">P</a></li>
+<li><a href= "../penalty">PEN</a></li>
 </div>';
 
 // Menu Find 
@@ -84,7 +84,7 @@ $today = strtotime('today');
 echo 
   "<div class='menubuttons'>
 <form method='post' action='../day'>
-<input type='image' id='agenda' style='cursor:pointer' src='../img/agenda.png'>
+<input type='image' id='agenda' style='cursor:pointer; margin-top: 15%;' src='../img/agenda.png'>
 <input type='hidden' name='sel_day' value=$today>
 <input type='submit' style='display: none'>
 </form>

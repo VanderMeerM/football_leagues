@@ -97,11 +97,11 @@ height: 2px;
 }
 
 #table_txt::after {
-    content: "Stand";
+    content: "T";
 } 
 
 #prog_txt::after {
-    content: "Programma";
+    content: "P";
 } 
 
 #agenda, #shirt {
@@ -213,7 +213,7 @@ height: 2px;
 }
 
 
-.menubuttons {
+.menubuttons, form #agenda {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -226,7 +226,7 @@ li {
 }
 
 .menubuttons,
-.menubuttons a,
+.menubuttons a, 
 #table_txt
  {
     width: 100px;
@@ -998,13 +998,7 @@ margin-top: 20px;
 
 @media (max-width: 550px) {
 
-#table_txt 
-{
-    width: fit-content;
-    padding: 0 15px;
-}
-
-  .align-right {
+.align-right {
     margin-left: 30%;
 }
 
@@ -1028,12 +1022,19 @@ margin-top: 20px;
         width: 100px;
     }
 
-    #table_txt::after {
-    content: "Stand";
+    #table_txt, 
+    #prog_text
+{
+    width: fit-content;
+    padding: 0;
+}
+
+ #table_txt::after {
+    content: "T";
 } 
 
 #prog_txt::after {
-    content: "Programma";
+    content: "P";
 } 
 
 .ht_margin_mob {
@@ -1064,6 +1065,16 @@ table {
  {
     width: 350px;
  }
+
+ .menubuttons,
+.menubuttons a
+ {
+    width: 75px;
+}
+
+#table_txt {
+    padding: 0;
+}
 
 .container_league_logos form a, 
 .container_dates a {
