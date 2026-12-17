@@ -57,6 +57,8 @@ $all_team_subst = [];
 $home_team_goals = [];
 $away_team_goals = [];
 
+if ($num_events > 0) {
+
  for ($i = 0; $i < $num_events; $i++) {
       
     if (($response_event[$i]['team']['name'] === $homeTeam) && 
@@ -193,5 +195,5 @@ $away_team_goals = [];
        echo '
       </table> 
        </div>';
-             
+}           
 ?>

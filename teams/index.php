@@ -42,6 +42,7 @@ foreach($array_leagues_to_selected_country as $key=>$value) {
 };
 
 $all_matches_leagues = [];
+$array_leagues_found_matches = [];
 
 $array_of_leagues = array_merge($array_leagues_sep, $array_intern_leagues); 
 
@@ -158,8 +159,20 @@ for ($i=0; $i < sizeof($matches_leagues_ts_keys); $i++) {
   $all_matches_leagues_sorted[] = $matches_in_one_array[$matches_leagues_ts_keys[$i]];
 }
 
-
 $all_matches_leagues = $all_matches_leagues_sorted; 
+
+
+// Competities bepalen.. 
+
+for ($i=0; $i < sizeof($all_matches_leagues); $i++) {
+
+  array_push ($array_leagues_found_matches, 
+  ($all_matches_leagues[$i]['league']['id'].'-'.$all_matches_leagues[$i]['league']['name']));
+  }
+
+$array_leagues_found_matches = array_unique($array_leagues_found_matches, SORT_REGULAR);
+
+$array_leagues_found_matches = array_values(array_unique($array_leagues_found_matches));
 
 
 // Bepalen van competitie bij 1 wedstrijd (belangrijk voor niet tonen menu Stand bij bekerwedstrijden)
@@ -174,6 +187,28 @@ if ($_GET['id']) {
 }
 
 include('../assets/teams_header.php');
+
+
+// Indien meer dan 1 verschillende competities, deze in checkboxes weergeven.. 
+
+if (sizeof($array_leagues_found_matches) > 1) {
+
+echo '<div class="container_checkbox_leagues">';
+
+for ($i=0; $i < sizeof($array_leagues_found_matches); $i++) { 
+  $league_id = explode('-', $array_leagues_found_matches[$i])[0]; 
+  
+  $league_name = explode('-', $array_leagues_found_matches[$i])[1];
+
+  echo '
+  <input checked onclick="filterMatches('.$league_id.');" type="checkbox" value="'. $league_id .'"> ' .$league_name . ''; 
+
+}
+
+echo '</div>
+ <div id="container_matches">';
+}
+
 
 // Toon wedstrijden...
 
@@ -202,6 +237,9 @@ if ($numGames > 0 ) {
 
     echo '<div id="focus"></div>';
 }
+
+echo '
+ <div id="match_block_'.$all_matches_leagues[$i]['league']['id'].'" class="main_container extra_padding" '. ($_GET['id'] ? 'style="display:flex"' : null) . '>'; 
 
   if (date('d-m-Y') === $date) {
 
@@ -321,9 +359,14 @@ echo'
         }
 
   echo '
-  </div>               
+  </div>';
+  
+     if ($_GET['id']) {
+          echo '</div>';
+        }
    
-  <div class="country_container' . (date('d-m-Y') === $date ? ' black_color' : ' white_color') . '">
+echo '
+<div class="country_container' . (date('d-m-Y') === $date ? ' black_color' : ' white_color') . '">
   <div class="flag_container' . (date('d-m-Y') === $date ? ' black_color' : ' white_color') .'">
    <img src="'. $all_matches_leagues[$i]['teams']['away']['logo'] . '"/></div>
    <p>
@@ -395,6 +438,32 @@ if ($_POST['no_scroll'] != 'yes') {
   if (document.getElementById('focus') !=null) {
 document.getElementById('focus').scrollIntoView({behavior: 'smooth'});
   }
+</script>
+
+
+<script>
+
+function filterMatches(num) {
+
+const containerMatches = document.querySelectorAll(`#container_matches div#match_block_${num}.main_container.extra_padding`);
+
+const numChildren = containerMatches.length;
+
+for (let i=0; i< numChildren; i++) {
+  
+if ( (containerMatches[i].style.display === 'block') ||
+    (containerMatches[i].style.display === '') ) {
+
+    containerMatches[i].style.display = 'none';
+   } 
+   else {
+    containerMatches[i].style.display = 'block';
+
+   }
+   
+  }
+}
+
 </script>
 
 <?php
