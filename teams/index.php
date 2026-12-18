@@ -143,7 +143,6 @@ for ($n=0; $n < sizeof($all_matches_leagues); $n++) {
  } 
 }
 
-
 for ($i=0; $i < sizeof($matches_in_one_array); $i++) {
 
     array_push($matches_leagues_ts, $matches_in_one_array[$i]['fixture']['timestamp']); 
@@ -191,7 +190,7 @@ include('../assets/teams_header.php');
 
 // Indien meer dan 1 verschillende competities, deze in checkboxes weergeven.. 
 
-if (sizeof($array_leagues_found_matches) > 1) {
+if ( (!$_GET['id']) && (sizeof($array_leagues_found_matches) > 1) ) {
 
 echo '<div class="container_checkbox_leagues">';
 
@@ -243,12 +242,12 @@ echo '
 
   if (date('d-m-Y') === $date) {
 
-   echo '<div class="main_container background_today_match extra_padding" ' . ($_GET['id'] ? 'style="display:flex"' : null) . '>';
+   echo '<div class="main_container background_today_match" ' . ($_GET['id'] ? 'style="display:flex"' : null) . '>';
    }
   
 else { 
 
- echo '<div class="main_container extra_padding" '. ($_GET['id'] ? 'style="display:flex"' : null) . '>'; 
+ echo '<div class="main_container" '. ($_GET['id'] ? 'style="display:flex"' : null) . '>'; 
 }
 
   if (!$_GET['id']) {
@@ -361,9 +360,7 @@ echo'
   echo '
   </div>';
   
-     if ($_GET['id']) {
-          echo '</div>';
-        }
+  
    
 echo '
 <div class="country_container' . (date('d-m-Y') === $date ? ' black_color' : ' white_color') . '">
@@ -395,8 +392,15 @@ echo '
 
    // Scoreverloop en opstellingen ophalen (alleen op afzonderlijke wedstrijdpagina)...
 
+ if (!$_GET['id']) {
    echo '
    <div class="events_main_container">';
+
+  
+    echo '</div>';
+   }
+
+ echo '</div>';
 
    if ($_GET['id']) {
    include ('../assets/events.php');
@@ -406,15 +410,13 @@ echo '
   include('../assets/statistics.php');
 
    include ('../assets/lineup.php');
-   }      
-   
-   echo '</div>';
+   }    
    
   }}
   }}
   
     echo '</div>
-    <div class="white_background" style="padding: 0" id="arrow_up">↑</div>';
+    <div class="white_background" style="padding: 0;" id="arrow_up">↑</div>';
 
 ?>
 
